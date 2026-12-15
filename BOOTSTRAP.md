@@ -14,3 +14,7 @@ When available, retrieve `corrections/ledger.json` at the same reviewed commit. 
 
 ## Runtime bridge
 On a reviewed checkout, use `python3 -m kernel.runtime --scope TAG` to generate the context packet with source digests. A connector-only caller may retrieve the same source files manually at one reviewed Git revision. Record the revision and actual retrieved materials; do not claim that a packet was generated or applied if it was not. After a meaningful error, use the feedback proposal interface or an equivalent reviewed Git change. A candidate is never proof of a learned constraint.
+
+## Experimental turn working memory
+
+Before each substantive response or action, consult `protocols/WORKING_MEMORY.md` at the reviewed revision; the session bootstrap is not sufficient by itself. Bring the card into the active context, reconstruct the minimal task state, and consult the relevant registry entries when needed. For a local caller, `python3 -m kernel.working_memory --scope general --focus independent-judgement` provides a compact, reproducible packet. Use additional explicit scopes/focus IDs where applicable; retrieve the full packet if the compact selection is insufficient. A connector-only caller can read the card and the relevant registry entries directly. Never imply automatic execution or compliance; the card does not alter model weights or prove behaviour changed.
