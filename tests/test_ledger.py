@@ -71,16 +71,18 @@ class LedgerTests(unittest.TestCase):
     def test_calibration(self):
         d = data()
         d["predictions"] = [
-            dict(id="p1", confidence=.8, outcome=1, reviewed=True, provenance="synthetic", review_basis="fixture"),
-            dict(id="p2", confidence=.8, outcome=0, reviewed=True, provenance="synthetic", review_basis="fixture"),
-            dict(id="p3", confidence=.9, outcome=None, reviewed=False, provenance="synthetic")]
+            dict(id="p1", proposition="synthetic event", forecast_ref="fixture-before-outcome", confidence=.8, outcome=1, reviewed=True, provenance="synthetic", review_basis="fixture"),
+            dict(id="p2", proposition="synthetic event", forecast_ref="fixture-before-outcome", confidence=.8, outcome=0, reviewed=True, provenance="synthetic", review_basis="fixture"),
+            dict(id="p3", proposition="synthetic event", forecast_ref="fixture-before-outcome", confidence=.9, outcome=None, reviewed=False, provenance="synthetic")]
         self.assertAlmostEqual(report(d)["brier_score"], .34)
         self.assertEqual(report(d)["reviewed_predictions"], 2)
+        self.assertEqual(report(d)["reliability_bins"][0]["n"], 2)
+        self.assertEqual(report(d)["reliability_bins"][0]["observed_frequency"], .5)
     def test_empty_calibration_unknown(self):
         self.assertIsNone(report(data())["brier_score"])
     def test_invalid_probability(self):
         d = data()
-        d["predictions"] = [dict(id="p", confidence=1.5, outcome=None, reviewed=False, provenance="synthetic")]
+        d["predictions"] = [dict(id="p", proposition="synthetic event", forecast_ref="fixture-before-outcome", confidence=1.5, outcome=None, reviewed=False, provenance="synthetic")]
         with self.assertRaises(ValueError):
             validate(d)
     def test_supersession_cycle(self):
