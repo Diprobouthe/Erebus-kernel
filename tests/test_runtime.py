@@ -18,13 +18,19 @@ class RuntimeTests(unittest.TestCase):
     def test_unverified_fixture_not_promoted(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            for path in ("CHARTER.md", "IDENTITY.md", "protocols/REGISTRY.json"):
+            registry = json.loads((ROOT / "protocols/REGISTRY.json").read_text())
+            for path in sorted({"CHARTER.md", "IDENTITY.md", "protocols/REGISTRY.json"} | {r["file"] for r in registry["protocols"]}):
                 dest = root / path
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes((ROOT / path).read_bytes())
             dest = root / "corrections/ledger.json"
-            dest.parent.mkdir()
-            dest.write_text(json.dumps(data()), encoding="utf-8")
+            dest.parent.mkdir(exist_ok=True)
+            fixture = json.loads((ROOT / "corrections/ledger.json").read_text())
+            for r in fixture["records"]:
+                r["correction_applied"] = False
+                r["evaluations"] = []
+            fixture["predictions"] = []
+            dest.write_text(json.dumps(fixture), encoding="utf-8")
             p = packet(root, ["engineering"])
             self.assertEqual(p["corrections"]["rules"], [])
             self.assertEqual(p["calibration"]["reviewed_predictions"], 0)
