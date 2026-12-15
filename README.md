@@ -18,3 +18,6 @@ Run `python3 -m unittest discover -s tests -v` from the repository root. No thir
 
 ## Privacy and licensing
 Do not commit private records, real case evidence, source identifiers, credentials or raw correspondence. The public repository is not a private memory store. No software/content licence is selected in this scaffold; public visibility alone does not grant open-source reuse rights. The maintainer should select a licence before representing the project as licensed open source.
+
+## Experimental adaptive epistemic field
+See [design and CLI](knowledge/ADAPTIVE_EPISTEMIC_FIELD.md) and the [Correction Ledger](corrections/ledger.json). Run `python3 -m kernel.ledger validate`, `python3 -m kernel.ledger context --scope engineering` or `python3 -m kernel.ledger report`. This is a manual, read-only context adapter; no verified corrections are promoted initially.
