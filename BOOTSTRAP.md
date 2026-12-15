@@ -8,3 +8,9 @@
 6. Identify reusable lessons and propose public-safe corrections or protected records as appropriate. Record provenance, status and supersession. Do not imply a write occurred unless confirmed.
 
 This file is a retrieval recipe, not automatic session initialization. A future adapter may implement it; none is included in v0.1.0.
+
+## Experimental correction retrieval (manual)
+When available, retrieve `corrections/ledger.json` at the same reviewed commit. Explicitly choose relevant task scope tags (e.g. engineering, research, history); run `python3 -m kernel.ledger context --scope TAG` locally, or reproduce its reviewed status and conflict gates if only read access is available. Use generalized rules as scoped guidance, not evidence that a specific factual conclusion is true. Withheld records are hypotheses, not active constraints. If retrieval fails or no eligible correction exists, state that when relevant; do not claim automatic activation.
+
+## Runtime bridge
+On a reviewed checkout, use `python3 -m kernel.runtime --scope TAG` to generate the context packet with source digests. A connector-only caller may retrieve the same source files manually at one reviewed Git revision. Record the revision and actual retrieved materials; do not claim that a packet was generated or applied if it was not. After a meaningful error, use the feedback proposal interface or an equivalent reviewed Git change. A candidate is never proof of a learned constraint.

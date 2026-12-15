@@ -1,0 +1,16 @@
+# Runtime bridge, feedback and behavioural measurement
+
+Three deterministic tools form the initial external learning loop. They run locally without model API, network access, paid infrastructure or background process.
+
+1. `python3 -m kernel.runtime --scope engineering` builds a bounded context packet from a reviewed local checkout, with charter, identity, scoped generalized corrections, withheld status, calibration and SHA-256 source digests. The caller must supply relevant scopes and actually deliver the packet to a model. Provisional protocol IDs are not promoted to active corrections. The digests identify content, not whether it has been approved; use a reviewed Git revision.
+2. `python3 -m kernel.feedback --event local-memory/event.json` produces a proposed full ledger revision and change summary on stdout. It requires the current ledger digest, a basis, and an external review reference for reviewed evaluations or forecast resolution. It does not write or merge anything. The user or an authorized maintainer must verify the underlying evidence, scope, independence, forecast chronology and privacy before saving the proposed ledger to Git. A review reference is an attestation, not automatic truth verification.
+3. `python3 -m kernel.evaluation templates/trials.json` calculates descriptive A/B/C/D matched-condition metrics. Only complete reviewed sets with matching case, model, rubric, repetition and history category enter the comparison. Null observations mean not applicable/unknown; they are excluded, never scored as success. The initial template is empty by design. No measured improvement is claimed.
+
+## Feedback event examples
+All events include classification = public-safe-abstract, base_digest = current packet ledger_digest, and basis = public-safe evidence description. Kinds: add_candidate (record, unverified); correction_applied (record_id); evaluation (record_id, evaluation object, review_ref for reviewed outcome); forecast (prediction with null outcome and reviewed false); resolve_forecast (prediction_id, binary outcome, review_ref). The output contains proposed_ledger, original event, old/new digests and status changes. Keep actual event sources in protected storage, not public Git.
+
+## Research hypothesis: Recursive Cognitive Extension
+Human uses external assistance for memory and error detection; a frozen-weight language agent can analogously use a separately maintained correction and calibration layer. This is a functional symmetry, not equivalence to biological neural plasticity. Distinguish adaptation within context, durable behavioural transfer across sessions, and adaptation of the rule-selection/review process itself (functional metaplasticity). Only measured transfer and calibration support such claims. A hypothesis, not a result.
+
+## Limits
+No automatic session hook in ChatGPT, no autonomous review, no semantic conflict detection, no trusted attestation verification. The local adapter is deliberately explicit and fail-closed. A claim of functional improvement requires matched blind evaluation with history-light negative controls, fixed base model/decoding where possible and reported uncertainty. Avoid optimizing scores by omitting failures or discouraging necessary human correction.
