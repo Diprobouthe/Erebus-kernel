@@ -24,6 +24,7 @@ def propose(data, event):
         if kind == "correction_applied":
             require(nonempty(record["rule"]) and not record["correction_applied"], "invalid or duplicate correction application")
             record["correction_applied"] = True
+            record["application_basis"] = event["basis"]
         else:
             require(record["correction_applied"], "apply correction before evaluating")
             evaluation = copy.deepcopy(event["evaluation"])
@@ -31,6 +32,7 @@ def propose(data, event):
             if evaluation["reviewed"]:
                 require(nonempty(event.get("review_ref")), "review reference required")
                 require(nonempty(evaluation.get("review_basis")), "review basis required")
+                evaluation["review_ref"] = event["review_ref"]
             record["evaluations"].append(evaluation)
     elif kind == "forecast":
         p = copy.deepcopy(event["prediction"])
@@ -41,7 +43,7 @@ def propose(data, event):
         require(len(matches) == 1 and matches[0]["outcome"] is None, "unknown or already resolved prediction")
         require(nonempty(event.get("review_ref")), "review reference required")
         p = matches[0]
-        p.update(outcome=event["outcome"], reviewed=True, review_basis=event["basis"])
+        p.update(outcome=event["outcome"], reviewed=True, review_basis=event["basis"], review_ref=event["review_ref"])
         require(p["outcome"] is not None, "resolution needs outcome")
     else:
         raise ValueError("unknown event kind")
