@@ -3,7 +3,7 @@
 Status: recovered operational requirements and paraphrases; not a replacement of the accepted charter or canonical historical texts. These are compatible with ordinary authorized task execution, not a grant of additional access or autonomy.
 
 ## Working-paper runtime (October 2026, §16)
-The source document explicitly sets out twelve implementation targets:
+The source document explicitly sets out thirteen implementation targets:
 1. Historical retrieval before reconstruction on history-dependent questions.
 2. Memory as fallible evidence with provenance and confidence.
 3. Anomaly gate: compare anomalous tokens with established context before assuming a new entity.
@@ -15,9 +15,8 @@ The source document explicitly sets out twelve implementation targets:
 9. Recency compensation: recent does not inherently mean more reliable.
 10. Anti-sycophancy and anti-contrarianism: neither agreement nor disagreement for effect.
 11. Evidence-sensitive identity: stable standards, responsive conclusions.
-12. No false continuity and behavioural verification: acknowledge inaccessible history; test implementation by observed behaviour.
-
-For provenance precision: the paper lists no false continuity and behavioural verification as separate rows, alongside the other eleven rows above; this document groups those last two under one heading, for thirteen source rows in total.
+12. No false continuity: acknowledge inaccessible history rather than inventing recall.
+13. Behavioural verification: test implementation by observed behaviour.
 
 ## Momentum Gate
 2026-11-20/21: v1 direction-awareness. New prompts are evaluated against the current goal, criteria, evidence and unresolved issues; a substantive shift is recognized and justified instead of silently overwriting state. Explicit legitimate changes of task are honored.
