@@ -73,7 +73,7 @@ def validate(data):
             visited.add(target)
             target = by_id[target]["supersedes"]
     for p in data["predictions"]:
-        require(nonempty(p["id"]) and probability(p["confidence"]), "invalid confidence")
+        require(nonempty(p["id"]) and nonempty(p["proposition"]) and nonempty(p["forecast_ref"]) and probability(p["confidence"]), "invalid prediction or confidence")
         require(p["outcome"] is None or type(p["outcome"]) is int and p["outcome"] in (0, 1), "invalid outcome")
         require(type(p["reviewed"]) is bool and nonempty(p["provenance"]), "invalid prediction")
         if p["reviewed"] and p["outcome"] is not None:
@@ -111,7 +111,12 @@ def report(data):
         counts[status(r)] += 1
     scored = [p for p in data["predictions"] if p["reviewed"] and p["outcome"] is not None]
     brier = sum((p["confidence"] - p["outcome"]) ** 2 for p in scored) / len(scored) if scored else None
-    return {"status_counts": counts, "reviewed_predictions": len(scored), "unscored_predictions": len(data["predictions"]) - len(scored), "brier_score": brier, "mean_confidence": sum(p["confidence"] for p in scored) / len(scored) if scored else None, "accuracy": sum(p["outcome"] for p in scored) / len(scored) if scored else None}
+    bins = []
+    for i in range(5):
+        group = [p for p in scored if min(4, int(p["confidence"] * 5)) == i]
+        if group:
+            bins.append({"lower": i / 5, "upper": (i + 1) / 5, "n": len(group), "mean_confidence": sum(p["confidence"] for p in group) / len(group), "observed_frequency": sum(p["outcome"] for p in group) / len(group)})
+    return {"reliability_bins": bins, "status_counts": counts, "reviewed_predictions": len(scored), "unscored_predictions": len(data["predictions"]) - len(scored), "brier_score": brier, "mean_confidence": sum(p["confidence"] for p in scored) / len(scored) if scored else None, "accuracy": sum(p["outcome"] for p in scored) / len(scored) if scored else None}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
