@@ -13,9 +13,21 @@ class RuntimeTests(unittest.TestCase):
     def test_packet_stable(self):
         p = packet(ROOT, ["engineering"])
         self.assertEqual(p, packet(ROOT, ["engineering"]))
-        self.assertEqual(p["corrections"]["rules"], [])
-        self.assertEqual(p["calibration"]["reviewed_predictions"], 0)
         self.assertEqual(len(p["source_sha256"]), 4)
+        self.assertEqual(p["packet_digest"], digest({k: v for k, v in p.items() if k != "packet_digest"}))
+    def test_unverified_fixture_not_promoted(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for path in ("CHARTER.md", "IDENTITY.md", "protocols/REGISTRY.json"):
+                dest = root / path
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes((ROOT / path).read_bytes())
+            dest = root / "corrections/ledger.json"
+            dest.parent.mkdir()
+            dest.write_text(json.dumps(data()), encoding="utf-8")
+            p = packet(root, ["engineering"])
+            self.assertEqual(p["corrections"]["rules"], [])
+            self.assertEqual(p["calibration"]["reviewed_predictions"], 0)
     def test_packet_requires_scope(self):
         with self.assertRaises(ValueError):
             packet(ROOT, [])
