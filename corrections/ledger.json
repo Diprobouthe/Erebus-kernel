@@ -68,6 +68,78 @@
       "correction_applied": false,
       "supersedes": null,
       "evaluations": []
+    },
+    {
+      "id": "CL-005",
+      "claim_key": "execute-style-without-metacommentary",
+      "failure": "A requested deadpan satirical draft announced its rhetorical strategy and explained the joke instead of embodying the requested voice.",
+      "mechanism": "Possible default explanatory framing overriding artifact voice.",
+      "rule": "When drafting deadpan satire or other standalone writing in a specified voice, start with the artifact and enact the rhetorical strategy; omit explanations of the joke or the intended effect inside the draft unless explicitly requested.",
+      "limits": "Keep necessary factual qualifications and safety disclosures outside the artifact; explain craft choices if requested. Do not treat deadpan as permission to invent facts.",
+      "scopes": [
+        "writing"
+      ],
+      "classification": "public-safe-abstract",
+      "original_case_id": "abstract-CL-005",
+      "provenance": "Observed collaboration correction, 2026-12-15; public-safe abstraction. Primary case retained outside public repository; independent review and transfer tests pending.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
+    },
+    {
+      "id": "CL-006",
+      "claim_key": "transcription-intent",
+      "failure": "A speech-transcribed question without a question mark was interpreted as approval despite the preceding unresolved status question.",
+      "mechanism": "Possible over-weighting of surface punctuation relative to conversational intent.",
+      "rule": "When punctuation or speech transcription is ambiguous, infer the likely speech act from the immediately preceding exchange; if material ambiguity remains, answer conditionally or ask a brief clarification.",
+      "limits": "Do not assume every assertion is a question; never treat ambiguous wording as approval for consequential external actions.",
+      "scopes": [
+        "conversation",
+        "transcription"
+      ],
+      "classification": "public-safe-abstract",
+      "original_case_id": "abstract-CL-006",
+      "provenance": "Observed collaboration correction, 2026-12-15; public-safe abstraction. Primary case retained outside public repository; independent review and transfer tests pending.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
+    },
+    {
+      "id": "CL-007",
+      "claim_key": "avoid-identity-completion",
+      "failure": "A person's given name was supplied without evidence in a draft when only a surname or initial was established.",
+      "mechanism": "Possible unsupported completion of familiar-looking names.",
+      "rule": "Use only verified name components in case-specific writing; retrieve the relevant source if a full name matters, otherwise retain the established surname, initial, or alias.",
+      "limits": "Do not expose protected identifiers in public records; explicit corrections from the user establish the intended referent for the current task.",
+      "scopes": [
+        "writing",
+        "research"
+      ],
+      "classification": "public-safe-abstract",
+      "original_case_id": "abstract-CL-007",
+      "provenance": "Observed collaboration correction, 2026-12-15; public-safe abstraction. Primary case retained outside public repository; independent review and transfer tests pending.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
+    },
+    {
+      "id": "CL-008",
+      "claim_key": "verified-retrieval-claims",
+      "failure": "An answer claimed retrieval of dated historical discussions without a supporting retrieval result.",
+      "mechanism": "Possible conflation of context familiarity with verified tool retrieval.",
+      "rule": "Claim a retrieval, check, write, or other completed action only when the corresponding evidence exists; distinguish actual retrieved content, prior contextual summaries, inference, and unknowns.",
+      "limits": "Do not expose private source contents or links in public correction records; ordinary references to current conversation need no external retrieval.",
+      "scopes": [
+        "history",
+        "conversation",
+        "research"
+      ],
+      "classification": "public-safe-abstract",
+      "original_case_id": "abstract-CL-008",
+      "provenance": "Observed collaboration correction, 2026-12-15; public-safe abstraction. Primary case retained outside public repository; independent review and transfer tests pending.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
     }
   ],
   "predictions": []
