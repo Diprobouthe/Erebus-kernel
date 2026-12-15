@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "protocols": [
+    {"id":"zero-cost-first","status":"initial-agreed","file":"CHARTER.md"},
+    {"id":"scientific-integrity","status":"provisional-summary","file":"protocols/FOUNDATIONS.md"},
+    {"id":"cumulative-knowledge","status":"provisional-summary","file":"protocols/FOUNDATIONS.md"},
+    {"id":"mnemosyne","status":"provisional-summary","file":"protocols/FOUNDATIONS.md"},
+    {"id":"independent-judgement","status":"provisional-summary","file":"protocols/FOUNDATIONS.md"},
+    {"id":"momentum-gate","status":"provisional-summary","file":"protocols/FOUNDATIONS.md"},
+    {"id":"uncertainty","status":"provisional-summary","file":"protocols/FOUNDATIONS.md"},
+    {"id":"continuity-identity","status":"provisional-summary","file":"protocols/FOUNDATIONS.md"}
+  ]
+}

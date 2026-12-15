@@ -1,0 +1,11 @@
+{
+  "record_id": "synthetic-example-001",
+  "classification": "public-safe-synthetic",
+  "type": "correction",
+  "status": "proposed",
+  "statement": "Verify a cited source before asserting its contents.",
+  "evidence": [],
+  "confidence": "unassessed",
+  "supersedes": null,
+  "reviewed_by": null
+}
