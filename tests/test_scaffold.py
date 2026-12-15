@@ -1,5 +1,6 @@
 import json
 import unittest
+from kernel.protocols import validate_registry
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,13 +11,9 @@ class ScaffoldTests(unittest.TestCase):
             self.assertTrue((ROOT / path).is_file(), path)
 
     def test_protocol_registry(self):
-        records = json.loads((ROOT / 'protocols/REGISTRY.json').read_text())['protocols']
-        self.assertEqual(len(records), len({r['id'] for r in records}))
-        for record in records:
-            target = (ROOT / record['file']).resolve()
-            self.assertIn(ROOT, target.parents)
-            self.assertTrue(target.is_file())
-            self.assertIn(record['status'], {'initial-agreed', 'provisional-summary'})
+        registry = json.loads((ROOT / 'protocols/REGISTRY.json').read_text())
+        ledger = json.loads((ROOT / 'corrections/ledger.json').read_text())
+        self.assertEqual(validate_registry(registry, ledger, ROOT), registry)
 
     def test_example_is_synthetic(self):
         record = json.loads((ROOT / 'templates/record.json').read_text())
