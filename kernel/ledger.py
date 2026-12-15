@@ -67,6 +67,7 @@ def validate(data):
         if target is not None:
             require(target in by_id and target != r["id"], "invalid supersession target")
             require(by_id[target]["claim_key"] == r["claim_key"], "supersession must preserve claim key")
+            require(set(by_id[target]["scopes"]) == set(r["scopes"]), "supersession must preserve scope; review scope changes separately")
         visited = {r["id"]}
         while target is not None:
             require(target not in visited, "cyclic supersession")
@@ -116,7 +117,7 @@ def report(data):
         group = [p for p in scored if min(4, int(p["confidence"] * 5)) == i]
         if group:
             bins.append({"lower": i / 5, "upper": (i + 1) / 5, "n": len(group), "mean_confidence": sum(p["confidence"] for p in group) / len(group), "observed_frequency": sum(p["outcome"] for p in group) / len(group)})
-    return {"reliability_bins": bins, "status_counts": counts, "reviewed_predictions": len(scored), "unscored_predictions": len(data["predictions"]) - len(scored), "brier_score": brier, "mean_confidence": sum(p["confidence"] for p in scored) / len(scored) if scored else None, "accuracy": sum(p["outcome"] for p in scored) / len(scored) if scored else None}
+    return {"reliability_bins": bins, "status_counts": counts, "reviewed_predictions": len(scored), "unscored_predictions": len(data["predictions"]) - len(scored), "brier_score": brier, "mean_confidence": sum(p["confidence"] for p in scored) / len(scored) if scored else None, "observed_frequency": sum(p["outcome"] for p in scored) / len(scored) if scored else None, "classification_accuracy_at_0_5": sum((p["confidence"] >= .5) == bool(p["outcome"]) for p in scored) / len(scored) if scored else None}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
