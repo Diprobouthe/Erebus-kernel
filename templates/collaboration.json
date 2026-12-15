@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "classification": "public-safe-synthetic",
+  "task_id": null,
+  "kernel_revision": null,
+  "model": null,
+  "category": null,
+  "success_criterion": null,
+  "outcome": null,
+  "first_pass_accepted": null,
+  "human_reminders": null,
+  "prior_error_recurred": null,
+  "correction_ids": [],
+  "verified_assistant_corrections_of_human_claims": null,
+  "false_assistant_corrections": null,
+  "human_effort_minutes": null,
+  "rework_minutes": null,
+  "retrieval_miss": null,
+  "adverse_outcome": null,
+  "review_ref": null
+}
