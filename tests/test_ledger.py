@@ -76,6 +76,8 @@ class LedgerTests(unittest.TestCase):
             dict(id="p3", proposition="synthetic event", forecast_ref="fixture-before-outcome", confidence=.9, outcome=None, reviewed=False, provenance="synthetic")]
         self.assertAlmostEqual(report(d)["brier_score"], .34)
         self.assertEqual(report(d)["reviewed_predictions"], 2)
+        self.assertEqual(report(d)["observed_frequency"], .5)
+        self.assertEqual(report(d)["classification_accuracy_at_0_5"], .5)
         self.assertEqual(report(d)["reliability_bins"][0]["n"], 2)
         self.assertEqual(report(d)["reliability_bins"][0]["observed_frequency"], .5)
     def test_empty_calibration_unknown(self):
@@ -92,5 +94,13 @@ class LedgerTests(unittest.TestCase):
         r["supersedes"] = "r1"
         d["records"][0]["supersedes"] = "r2"
         d["records"].append(r)
+        with self.assertRaises(ValueError):
+            validate(d)
+
+    def test_scope_change_not_silent(self):
+        d = data(generalized())
+        r = generalized()
+        r.update(id='r2', supersedes='r1', scopes=['research'])
+        d['records'].append(r)
         with self.assertRaises(ValueError):
             validate(d)
