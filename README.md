@@ -1,6 +1,6 @@
 # Erebus Kernel
 
-Version 0.1.0 — initial scaffold, 2026-12-15.
+Version 0.2.0 — integrated research baseline, 2026-12-15.
 
 A public research core for portable functional identity, cumulative knowledge and verifiable continuity. Start with [CHARTER.md](CHARTER.md), then [BOOTSTRAP.md](BOOTSTRAP.md).
 
@@ -24,3 +24,6 @@ See [design and CLI](knowledge/ADAPTIVE_EPISTEMIC_FIELD.md) and the [Correction 
 
 ## Runtime bridge and recursive feedback
 See [runtime documentation](knowledge/RUNTIME_BRIDGE.md). Generate a reproducible context packet with `python3 -m kernel.runtime --scope engineering`. Propose a reviewable ledger revision with `python3 -m kernel.feedback --event local-memory/event.json`. Evaluate matched A/B/C/D trial data with `python3 -m kernel.evaluation templates/trials.json`. No automatic injection or approval; the initial trial template is empty.
+
+## Unified protocol registry
+`protocols/REGISTRY.json` (schema 2) indexes the charter and recovered runtime requirements with scopes, provenance, limits, pass conditions, supersession and ledger links. Use the same reviewed revision for all files. The [collaboration measurement guide](tests/COLLABORATION.md) defines practical measures; real task logs stay protected.
