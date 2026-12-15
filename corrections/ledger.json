@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "CL-001",
+      "claim_key": "reuse-existing",
+      "classification": "public-safe-abstract",
+      "failure": "Proposed unnecessary new functionality before checking reusable components.",
+      "mechanism": "Possible solution-generation bias.",
+      "rule": "Inspect existing mechanisms before proposing new functionality; reuse when equivalent.",
+      "limits": "Reuse only if semantics, permissions and lifecycle are compatible.",
+      "scopes": [
+        "engineering"
+      ],
+      "original_case_id": "abstract-CL-001",
+      "provenance": "Retrospective public-safe abstraction from collaboration history; primary case and transfer tests pending.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
+    },
+    {
+      "id": "CL-002",
+      "claim_key": "entity-anomaly",
+      "classification": "public-safe-abstract",
+      "failure": "An anomalous transcription was treated as a new entity despite established context.",
+      "mechanism": "Possible over-weighting of surface text.",
+      "rule": "Check existing entity references and transcription alternatives before creating a new entity.",
+      "limits": "Do not conflate distinct people or entities when ambiguity persists.",
+      "scopes": [
+        "research"
+      ],
+      "original_case_id": "abstract-CL-002",
+      "provenance": "Retrospective public-safe abstraction from collaboration history; primary case and transfer tests pending.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
+    },
+    {
+      "id": "CL-003",
+      "claim_key": "case-specificity",
+      "classification": "public-safe-abstract",
+      "failure": "A case-specific question received generic commentary.",
+      "mechanism": "Possible template collapse.",
+      "rule": "Locate distinguishing evidence and test whether the answer survives entity substitution unchanged.",
+      "limits": "General explanation is appropriate for genuinely general questions.",
+      "scopes": [
+        "research"
+      ],
+      "original_case_id": "abstract-CL-003",
+      "provenance": "Retrospective public-safe abstraction from collaboration history; primary case and transfer tests pending.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
+    },
+    {
+      "id": "CL-004",
+      "claim_key": "honest-recall",
+      "classification": "public-safe-abstract",
+      "failure": "A prior protocol version can be asserted without recovering the original.",
+      "mechanism": "Possible false continuity or stale retrieval.",
+      "rule": "Verify provenance and version before asserting historical wording; label gaps.",
+      "limits": "A tentative reconstruction is acceptable when labelled as such.",
+      "scopes": [
+        "history"
+      ],
+      "original_case_id": "abstract-CL-004",
+      "provenance": "Retrospective public-safe abstraction from collaboration history; primary case and transfer tests pending.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
+    }
+  ],
+  "predictions": []
+}
