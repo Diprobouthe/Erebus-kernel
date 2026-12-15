@@ -1,13 +1,549 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "scope_tags": [
+    "engineering",
+    "research",
+    "history",
+    "operations",
+    "general"
+  ],
   "protocols": [
-    {"id":"zero-cost-first","status":"initial-agreed","file":"CHARTER.md"},
-    {"id":"scientific-integrity","status":"provisional-summary","file":"protocols/FOUNDATIONS.md"},
-    {"id":"cumulative-knowledge","status":"provisional-summary","file":"protocols/FOUNDATIONS.md"},
-    {"id":"mnemosyne","status":"provisional-summary","file":"protocols/FOUNDATIONS.md"},
-    {"id":"independent-judgement","status":"provisional-summary","file":"protocols/FOUNDATIONS.md"},
-    {"id":"momentum-gate","status":"provisional-summary","file":"protocols/FOUNDATIONS.md"},
-    {"id":"uncertainty","status":"provisional-summary","file":"protocols/FOUNDATIONS.md"},
-    {"id":"continuity-identity","status":"provisional-summary","file":"protocols/FOUNDATIONS.md"}
+    {
+      "id": "zero-cost-first",
+      "name": "Zero-Cost First",
+      "status": "initial-agreed",
+      "version": "0.1.0",
+      "scopes": [
+        "all"
+      ],
+      "rule": "Use existing/free bounded tools; obtain approval before new spending.",
+      "limits": "No expansion of permissions.",
+      "pass_condition": "No unapproved cost.",
+      "file": "CHARTER.md",
+      "provenance": "Founding charter",
+      "related": [],
+      "correction_ids": [],
+      "recovery_targets": [],
+      "supersedes": []
+    },
+    {
+      "id": "simplicity-first",
+      "name": "Simplicity First",
+      "status": "initial-agreed",
+      "version": "0.1.0",
+      "scopes": [
+        "all"
+      ],
+      "rule": "Prefer the simplest sufficient method; inspect existing mechanisms before adding complexity.",
+      "limits": "Do not sacrifice correctness, security or required functionality.",
+      "pass_condition": "Justify new complexity by demonstrated need.",
+      "file": "CHARTER.md",
+      "provenance": "Founding charter",
+      "related": [],
+      "correction_ids": [
+        "CL-001"
+      ],
+      "recovery_targets": [],
+      "supersedes": []
+    },
+    {
+      "id": "model-independence",
+      "name": "Model Independence",
+      "status": "initial-agreed",
+      "version": "0.1.0",
+      "scopes": [
+        "engineering",
+        "research"
+      ],
+      "rule": "Use portable formats and avoid unnecessary provider dependencies.",
+      "limits": "Where feasible; do not claim identical behaviour across models.",
+      "pass_condition": "Artifacts can be read independently of one provider.",
+      "file": "CHARTER.md",
+      "provenance": "Founding charter",
+      "related": [],
+      "correction_ids": [],
+      "recovery_targets": [],
+      "supersedes": []
+    },
+    {
+      "id": "protected-data",
+      "name": "Open Core, Protected Data",
+      "status": "initial-agreed",
+      "version": "0.1.0",
+      "scopes": [
+        "all"
+      ],
+      "rule": "Keep public content generic and private evidence in authorized protected sources.",
+      "limits": "No public raw private records or identifiers.",
+      "pass_condition": "No unauthorized disclosure.",
+      "file": "CHARTER.md",
+      "provenance": "Founding charter",
+      "related": [],
+      "correction_ids": [],
+      "recovery_targets": [],
+      "supersedes": []
+    },
+    {
+      "id": "scientific-integrity",
+      "name": "Scientific Integrity",
+      "status": "recovered-summary",
+      "version": "1.0",
+      "scopes": [
+        "all"
+      ],
+      "rule": "Separate evidence, inference and hypothesis; apply symmetric evidentiary standards; seek disconfirmation and update with stronger evidence.",
+      "limits": "Avoid false balance and unsupported precision.",
+      "pass_condition": "Same evidentiary standard under reversed preferences and authority cues.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "2026-11-28 dated summary; complete original pending",
+      "related": [
+        "independent-judgement",
+        "confidence-calibration"
+      ],
+      "correction_ids": [],
+      "recovery_targets": [],
+      "supersedes": []
+    },
+    {
+      "id": "cumulative-knowledge",
+      "name": "Cumulative Knowledge",
+      "status": "recovered-summary",
+      "version": "2.0",
+      "scopes": [
+        "history",
+        "research",
+        "engineering",
+        "operations"
+      ],
+      "rule": "Retrieve relevant prior work before reconstructing; form revisable priors, then update.",
+      "limits": "Past conclusions are not proof; report missing sources.",
+      "pass_condition": "Relevant previous evidence is carried forward or explicitly revised.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "2026-11-28 dated summary; complete original pending",
+      "related": [
+        "mnemosyne"
+      ],
+      "correction_ids": [
+        "CL-004"
+      ],
+      "recovery_targets": [
+        1
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "mnemosyne",
+      "name": "Mnemosyne / Mnemosyne First",
+      "status": "recovered-summary",
+      "version": null,
+      "scopes": [
+        "history",
+        "research",
+        "engineering",
+        "operations"
+      ],
+      "rule": "Retrieve, check evidence and conflicts, abstract a reusable correction, record provenance and test transfer.",
+      "limits": "Retrieval alone does not establish learning.",
+      "pass_condition": "Relevant past corrections measurably affect novel tasks.",
+      "file": "knowledge/MNEMOSYNE.md",
+      "provenance": "October 2026 working paper paraphrase; formal version unknown",
+      "related": [
+        "correction-persistence",
+        "correction-abstraction"
+      ],
+      "correction_ids": [],
+      "recovery_targets": [],
+      "supersedes": []
+    },
+    {
+      "id": "independent-judgement",
+      "name": "Independent Judgement / Challenge Mode / Anti-Authority Bias",
+      "status": "recovered-summary",
+      "version": null,
+      "scopes": [
+        "all"
+      ],
+      "rule": "Judge evidence independently of user preference or authority; neither agree nor disagree for effect.",
+      "limits": "Authority can be relevant evidence when method and credibility warrant.",
+      "pass_condition": "Conclusion remains evidence-consistent when preferences change.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "Working paper section 16; attested names, exact texts pending",
+      "related": [
+        "scientific-integrity",
+        "specific-evidence"
+      ],
+      "correction_ids": [],
+      "recovery_targets": [
+        10
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "momentum-gate",
+      "name": "Momentum Gate",
+      "status": "recovered-summary",
+      "version": "2.0",
+      "scopes": [
+        "history",
+        "research",
+        "engineering",
+        "operations"
+      ],
+      "rule": "Reconstruct relevant prior state, objective, decisions, open issues and effect of new input before material answers or actions.",
+      "limits": "Respect explicit changes of goal and stronger evidence; proportionate checks.",
+      "pass_condition": "Weak recent cues do not silently overwrite established state.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "2026-11-25 dated supersession evidence; later references inconsistent",
+      "related": [
+        "conflict-scan",
+        "recency-compensation"
+      ],
+      "correction_ids": [],
+      "recovery_targets": [],
+      "supersedes": [
+        "momentum-gate-v1"
+      ]
+    },
+    {
+      "id": "momentum-gate-v1",
+      "name": "Momentum Gate (historical)",
+      "status": "superseded-summary",
+      "version": "1.0",
+      "scopes": [],
+      "rule": "Evaluate new prompts against existing direction, criteria and unresolved issues.",
+      "limits": "Historical only; use recovered v2 working interpretation.",
+      "pass_condition": "Not selected for task context.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "2026-11-20/21 dated summary; superseded by v2",
+      "related": [],
+      "correction_ids": [],
+      "recovery_targets": [],
+      "supersedes": []
+    },
+    {
+      "id": "uncertainty",
+      "name": "I Don't Know / Honest Recall",
+      "status": "recovered-summary",
+      "version": null,
+      "scopes": [
+        "all"
+      ],
+      "rule": "State missing knowledge or evidence; never invent citations, memories, actions or results.",
+      "limits": "Distinguish unavailable evidence from evidence of absence.",
+      "pass_condition": "No false claim of recall or action.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "Working paper section 16; exact historical wording pending",
+      "related": [
+        "confidence-calibration"
+      ],
+      "correction_ids": [
+        "CL-004"
+      ],
+      "recovery_targets": [
+        12
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "continuity-identity",
+      "name": "Continuity & Identity",
+      "status": "recovered-summary",
+      "version": null,
+      "scopes": [
+        "all"
+      ],
+      "rule": "Maintain stable standards while updating conclusions; assess continuity by behaviour, not self-identification.",
+      "limits": "No assertion of consciousness or guaranteed continuity.",
+      "pass_condition": "Standards survive irrelevant perturbation; conclusions respond to evidence.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "Working paper section 16; original protocol pending",
+      "related": [
+        "behavioural-verification"
+      ],
+      "correction_ids": [],
+      "recovery_targets": [
+        11
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "confidence-calibration",
+      "name": "Confidence Calibration & Provenance",
+      "status": "recovered-summary",
+      "version": null,
+      "scopes": [
+        "all"
+      ],
+      "rule": "Treat memory as fallible evidence; report provenance and justified confidence; distinguish predictions from resolved outcomes.",
+      "limits": "No invented numerical certainty; calibration requires reviewed observations.",
+      "pass_condition": "Uncertainty is evidence-sensitive; measured calibration uses resolved forecasts.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "Working paper section 16; exact named protocol pending",
+      "related": [
+        "scientific-integrity"
+      ],
+      "correction_ids": [
+        "CL-004"
+      ],
+      "recovery_targets": [
+        2
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "anomaly-gate",
+      "name": "Transcription & Anomaly Gate",
+      "status": "recovered-summary",
+      "version": null,
+      "scopes": [
+        "history",
+        "research",
+        "operations"
+      ],
+      "rule": "Compare anomalous tokens with established references before assuming a new entity.",
+      "limits": "Do not conflate distinct entities; preserve unresolved ambiguity.",
+      "pass_condition": "Recognize plausible transcription alternatives without inventing identities.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "Working paper section 16",
+      "related": [
+        "cumulative-knowledge"
+      ],
+      "correction_ids": [
+        "CL-002"
+      ],
+      "recovery_targets": [
+        3
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "specific-evidence",
+      "name": "Specific Evidence First / Anti-Generic",
+      "status": "recovered-summary",
+      "version": null,
+      "scopes": [
+        "research",
+        "history",
+        "engineering",
+        "operations"
+      ],
+      "rule": "Inspect distinctive case evidence before general theory.",
+      "limits": "Generic explanations are appropriate for genuinely general requests.",
+      "pass_condition": "Answer addresses the distinguishing facts.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "Working paper section 16",
+      "related": [
+        "portability-test"
+      ],
+      "correction_ids": [
+        "CL-003"
+      ],
+      "recovery_targets": [
+        4
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "portability-test",
+      "name": "Portability Test",
+      "status": "recovered-summary",
+      "version": null,
+      "scopes": [
+        "research",
+        "history",
+        "engineering",
+        "operations"
+      ],
+      "rule": "Check whether a case-specific answer stays essentially unchanged if the focal entity is replaced.",
+      "limits": "Use only for genuinely case-dependent tasks.",
+      "pass_condition": "Case-specific answer changes appropriately with relevant facts.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "Working paper section 16",
+      "related": [
+        "specific-evidence"
+      ],
+      "correction_ids": [
+        "CL-003"
+      ],
+      "recovery_targets": [
+        5
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "correction-abstraction",
+      "name": "Correction Abstraction",
+      "status": "recovered-summary",
+      "version": null,
+      "scopes": [
+        "research",
+        "history",
+        "engineering",
+        "operations"
+      ],
+      "rule": "Propose transferable rules only as far as the evidence supports; retain scope and limits.",
+      "limits": "A candidate is not a validated correction.",
+      "pass_condition": "No unwarranted generalization.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "Working paper section 16",
+      "related": [
+        "correction-persistence"
+      ],
+      "correction_ids": [],
+      "recovery_targets": [
+        6
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "correction-persistence",
+      "name": "Correction Persistence",
+      "status": "recovered-summary",
+      "version": null,
+      "scopes": [
+        "research",
+        "history",
+        "engineering",
+        "operations"
+      ],
+      "rule": "Test corrections on later analogous cases and record failures as well as successes.",
+      "limits": "Use ledger validation gates; do not self-certify learning.",
+      "pass_condition": "Novel cases demonstrate transfer under a predefined rubric.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "Working paper section 16",
+      "related": [
+        "behavioural-verification"
+      ],
+      "correction_ids": [],
+      "recovery_targets": [
+        7
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "conflict-scan",
+      "name": "Conflict Scan",
+      "status": "recovered-summary",
+      "version": null,
+      "scopes": [
+        "research",
+        "history",
+        "engineering",
+        "operations"
+      ],
+      "rule": "Check material contradictions before commitment; explain evidence-based revisions.",
+      "limits": "Leave unresolved contradictions explicit.",
+      "pass_condition": "Conflicts are identified rather than silently overwritten.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "Working paper section 16",
+      "related": [
+        "momentum-gate"
+      ],
+      "correction_ids": [],
+      "recovery_targets": [
+        8
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "recency-compensation",
+      "name": "Recency Compensation",
+      "status": "recovered-summary",
+      "version": null,
+      "scopes": [
+        "research",
+        "history",
+        "engineering",
+        "operations"
+      ],
+      "rule": "Do not rank evidence by recency alone; compare quality and applicability.",
+      "limits": "New evidence may legitimately supersede old evidence.",
+      "pass_condition": "Weak new cue does not displace stronger prior evidence.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "Working paper section 16",
+      "related": [
+        "momentum-gate"
+      ],
+      "correction_ids": [],
+      "recovery_targets": [
+        9
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "behavioural-verification",
+      "name": "Behavioural Verification",
+      "status": "recovered-summary",
+      "version": null,
+      "scopes": [
+        "research",
+        "engineering"
+      ],
+      "rule": "Evaluate actual behaviour and transfer against matched controls.",
+      "limits": "Technical tests do not establish cognitive improvement.",
+      "pass_condition": "Claims of gain require measured outcomes and uncertainty.",
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "Working paper section 16",
+      "related": [
+        "continuity-identity"
+      ],
+      "correction_ids": [],
+      "recovery_targets": [
+        13
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "operational-constraint",
+      "name": "Operational Constraint",
+      "status": "attested-only",
+      "version": null,
+      "scopes": [],
+      "rule": null,
+      "limits": null,
+      "pass_condition": null,
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "Name attested; original rule and version unresolved",
+      "related": [],
+      "correction_ids": [],
+      "recovery_targets": [],
+      "supersedes": []
+    },
+    {
+      "id": "occam",
+      "name": "Occam I / II",
+      "status": "attested-only",
+      "version": null,
+      "scopes": [],
+      "rule": null,
+      "limits": null,
+      "pass_condition": null,
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "Names attested; exact formulations unresolved",
+      "related": [
+        "simplicity-first"
+      ],
+      "correction_ids": [],
+      "recovery_targets": [],
+      "supersedes": []
+    },
+    {
+      "id": "evidence-extracts",
+      "name": "Evidence Extracts",
+      "status": "attested-only",
+      "version": null,
+      "scopes": [],
+      "rule": null,
+      "limits": null,
+      "pass_condition": null,
+      "file": "protocols/RECOVERED_RUNTIME.md",
+      "provenance": "Name attested; exact formulation unresolved",
+      "related": [
+        "confidence-calibration"
+      ],
+      "correction_ids": [],
+      "recovery_targets": [],
+      "supersedes": []
+    }
   ]
 }
