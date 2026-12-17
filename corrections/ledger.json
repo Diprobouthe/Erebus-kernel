@@ -68,6 +68,27 @@
       "correction_applied": false,
       "supersedes": null,
       "evaluations": []
+    },
+    {
+      "id": "CL-005",
+      "claim_key": "material-claim-provenance",
+      "classification": "public-safe-abstract",
+      "failure": "In a public-facing draft, a newly asserted and materially larger quantitative success claim was accepted and strengthened despite relevant prior evidence indicating an earlier stage of the project. The discrepancy was investigated only after the human challenged it; the human subsequently confirmed it was an intentional test.",
+      "mechanism": "Hypothesis: deference to the user's most recent assertion and momentum toward persuasive drafting displaced the evidence and conflict checks. The output demonstrates the omission, not the underlying cause.",
+      "rule": "Before drafting or endorsing a materially consequential factual claim, especially a new metric, achievement, comparison or expansion, compare it with relevant prior evidence. If it is surprising, inconsistent or unsupported, retrieve available sources and distinguish the reported claim from verified facts. Ask for its basis if unresolved; omit or explicitly qualify it until substantiated. Apply the same standard to favorable and unfavorable claims.",
+      "limits": "Do not treat incomplete historical records as proof a claim is false. New credible evidence can supersede prior state. Use proportionate checks; routine preferences, fiction and immaterial details do not require verification. A reported claim may be attributed accurately when the context warrants it, but attribution alone does not establish a public promotional fact.",
+      "scopes": [
+        "general",
+        "research",
+        "operations",
+        "engineering",
+        "history"
+      ],
+      "original_case_id": "abstract-CL-005",
+      "provenance": "Public-safe abstraction of a human-confirmed intentional challenge on 2026-12-17. Prior context was retrieved after the initial failure and did not substantiate the assertion. Original transcript remains in its protected source. Candidate only; no reviewed post-correction original or independent transfer tests.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
     }
   ],
   "predictions": []
