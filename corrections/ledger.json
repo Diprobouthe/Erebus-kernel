@@ -68,6 +68,24 @@
       "correction_applied": false,
       "supersedes": null,
       "evaluations": []
+    },
+    {
+      "id": "CL-005",
+      "claim_key": "material-model-reconstruction",
+      "classification": "public-safe-abstract",
+      "failure": "A material boundary condition was acknowledged explicitly, but subsequent conclusions continued to rely on an inapplicable limiting case. A possible fault condition was repeatedly emphasized without distinguishing its plausibility in nominal operation or recalculating the case-specific model.",
+      "mechanism": "Possible anchoring on the initial model and insufficient state reconstruction. Omission of the prescribed turn working-memory retrieval was observed in the same response sequence; its causal contribution remains untested.",
+      "rule": "When a material objection challenges an assumption, boundary condition or objective, reconstruct the relevant model before defending the existing conclusion. Apply the simplest discriminating estimate or test, explicitly revise what changes, and distinguish nominal operation from fault conditions.",
+      "limits": "User objections are not automatically true; verify consequential facts and retain independent safety assessment. Nominal feasibility does not demonstrate safety under faults. Record uncertainty when parameters or evidence are missing. Working-memory retrieval alone is not proof of behavioural improvement.",
+      "scopes": [
+        "engineering",
+        "research"
+      ],
+      "original_case_id": "abstract-CL-005",
+      "provenance": "2026-12-18; public-safe abstraction of a contemporaneous response sequence and human feedback. Primary dialogue is not included in the public repository. Causal interpretation and transfer remain unreviewed.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
     }
   ],
   "predictions": []
