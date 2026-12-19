@@ -17,16 +17,16 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 
 | ID | Priority | Evidence | Subject | Status |
 |---|---|---|---|---|
-| PFC-001 | P1 | CONFIRMED | GPS / I'm Here: scan of every physical complex | CI VERIFIED — PR #130; deployment pending |
-| PFC-002 | P1 | CONFIRMED | Friendly venue selection: database query per complex | CI VERIFIED — PR #130; deployment pending |
-| PFC-003 | P1 | CONFIRMED | Nearby Courts and Nearby Businesses: entire catalog supplied to browser | CI VERIFIED — PR #130; deployment pending |
+| PFC-001 | P1 | CONFIRMED | GPS / I'm Here: scan of every physical complex | DEPLOYED — PR #130; CI passed; production performance unmeasured |
+| PFC-002 | P1 | CONFIRMED | Friendly venue selection: database query per complex | DEPLOYED — PR #130; CI passed; production performance unmeasured |
+| PFC-003 | P1 | CONFIRMED | Nearby Courts and Nearby Businesses: entire catalog supplied to browser | DEPLOYED — PR #130; CI passed; production performance unmeasured |
 | PFC-004 | P1 | CONFIRMED | Home presence prompt and one-tap defaults load global catalog | OPEN |
 | PFC-005 | P1 | CONFIRMED | Court directory: unpaginated results and repeated per-complex ORM reads | OPEN |
 | PFC-006 | P1 | CONFIRMED | Analytics: per-venue queries and row materialization | OPEN |
 | PFC-007 | P1 | CONFIRMED | Venue selectors and creator resolve global pools | OPEN |
 | PFC-008 | P1 | CONFIRMED | Tournament allocation has a global court fallback | OPEN |
 | PFC-009 | P1 | CONFIRMED | Import boundary: discoverability is not operational verification | OPEN |
-| PFC-010 | P1 | CONFIRMED | Finite friendly join-number namespace and unbounded retry | STAGED — PR #131; 12 checks passed; unrelated legacy lab gate red |
+| PFC-010 | P1 | CONFIRMED | Finite friendly join-number namespace and unbounded retry | DEPLOYED — PR #131; migration and initial smoke checks passed; legacy lab gate tracked separately |
 | PFC-011 | P1 | CONDITIONAL | Friendly roster join concurrency | OPEN |
 | PFC-012 | P1 | CONDITIONAL | Friendly expiration stale snapshot race | OPEN |
 | PFC-013 | P2 | CONFIRMED | Practice history recalculates every session with multiple shot queries | OPEN |
@@ -245,3 +245,7 @@ This is the separate **PFC workstream** in Erebus-kernel, not executable PFC cod
 - **2026-12-19 — PFC-010 CI:** 12 of 13 PR #131 workflows passed at `28ce2a49a05b01543a70365b2544241aca85bc4b`, including current-head PostgreSQL Friendly presence/lifecycle (new concurrent-code and historical reuse tests), Smart Router Query, Community CB, match history, VS, P4 and Great Journey. The [Smart Router A/B workflow](https://github.com/Diprobouthe/PFC/actions/runs/50540964142) failed; investigation confirmed it checks out historical lab and fixed older router refs, **not PR #131 code**. No release gate was weakened; no merge or deployment. PFC-010 remains staged pending review.
 
 - **2026-12-19 — PFC-029:** Legacy A/B run #92 reported 500 responses for 150/300 raw concurrent HTTP bursts in both pinned versions, coinciding with 100/100 PostgreSQL connections; browser runs completed (20, 30, 50, 100 sessions, one request per user), and lower HTTP load had no errors. The test uses a historical isolated lab checkout, not the current PR head, so cannot establish current production impact or attribute failures to PFC-010. Investigate actual connection-pool behavior and error logs under controlled current-head load; preserve meaningful rate/burst guardrails; consider a separately maintained current-head benchmark. No CI threshold change or suppression.
+
+- **2026-12-19 — PFC-001/002/003 deployment confirmation:** PR #130 merge `cf8ae0d2974823fc2544e1b3ce1c76f6f237ff13` was confirmed live in Render deployment `dep-dcjelt59el5s739ccje0` from 20:38 UTC until superseded by PR #131. No production performance measurements claimed.
+
+- **2026-12-19 — PFC-010 deployment:** User explicitly approved release after disclosure of the unrelated historical A/B failure. PR #131 squash-merged as `145d74277a4db7b5d8b1cd3899ae52b56785476e`. Render deployment `dep-dcjffiqfngtc73dkr7vg` confirmed live at 21:33:48 UTC. Build log confirmed `Applying friendly_games.0010_reusable_join_codes... OK`; production home and `/friendly-games/join/` returned HTTP 200, and the latter contains the new `fGameId` hidden field. Initial post-live error-level logs empty. No production matches created or modified for verification; actual live code reuse not exercised. PFC-028/029 and independent concurrency/expiry reviews remain open. No reversal of the global uniqueness constraint after reuse without compatibility planning.
