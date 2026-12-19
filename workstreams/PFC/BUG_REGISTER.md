@@ -20,7 +20,7 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 | PFC-001 | P1 | CONFIRMED | GPS / I'm Here: scan of every physical complex | DEPLOYED — PR #130; CI passed; production performance unmeasured |
 | PFC-002 | P1 | CONFIRMED | Friendly venue selection: database query per complex | DEPLOYED — PR #130; CI passed; production performance unmeasured |
 | PFC-003 | P1 | CONFIRMED | Nearby Courts and Nearby Businesses: entire catalog supplied to browser | DEPLOYED — PR #130; CI passed; production performance unmeasured |
-| PFC-004 | P1 | CONFIRMED | Home presence prompt and one-tap defaults load global catalog | STAGED — PR #133; opted-in coarse arrival lookup and bounded defaults; latest CI pending |
+| PFC-004 | P1 | CONFIRMED | Home presence prompt and one-tap defaults load global catalog | STAGED — PR #133; opted-in coarse arrival lookup and bounded defaults; all 12 CI passed |
 | PFC-005 | P1 | CONFIRMED | Court directory: unpaginated results and repeated per-complex ORM reads | OPEN |
 | PFC-006 | P1 | CONFIRMED | Analytics: per-venue queries and row materialization | OPEN |
 | PFC-007 | P1 | CONFIRMED | Venue selectors and creator resolve global pools | OPEN |
@@ -47,7 +47,7 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 | PFC-028 | P2 | CONFIRMED | Friendly state-change notification invalid reverse prefetch | OPEN |
 | PFC-029 | P1 | BENCHMARK | Smart Router legacy lab raw HTTP burst saturation and outdated A/B gate scope | OPEN |
 | PFC-030 | P2 | CONFIRMED | Duplicate TeamProfile model declaration and registry warning | DEPLOYED — PR #132; all 9 workflows passed; startup warning absent in initial production logs |
-| PFC-031 | P1 | CONFIRMED | Home live-score preview and public live list materialize all active scoreboards | STAGED — PR #133; initial 12 CI passed; latest combined head CI pending |
+| PFC-031 | P1 | CONFIRMED | Home live-score preview and public live list materialize all active scoreboards | STAGED — PR #133; all 12 CI passed at combined head; pending merge/deploy |
 
 ## Evidence and acceptance criteria
 
@@ -271,3 +271,5 @@ This is the separate **PFC workstream** in Erebus-kernel, not executable PFC cod
 - **2026-12-20 — PFC-004 (partial) / PFC-031 CI:** All 12 GitHub Actions pull-request workflows passed for `bbf377297dfff19efc67c1b9bd038bf6180fcb29`, including PWA/Home scale regressions on PostgreSQL, Match history/live tracking and migration checks, nearby discovery, Billboard/Friendly/Community, and VS/P4/CEP gates. No additional model migration changes detected locally. Draft pending merge/deploy approval; Home automatic arrival policy still unresolved. No production query-plan or latency validation yet.
 
 - **2026-12-20 — PFC-004 complete patch staged:** User chose international arrival discovery via coarse position after explicit player opt-in. Updated [draft PR #133](https://github.com/Diprobouthe/PFC/pull/133) to `78e3ca65f545a7e9eefa0d6f007c350e5c5bb931`. Home config has fixed size, no embedded venue catalog; signed-in, CSRF-protected POST uses shared indexed geographic query (0.01-degree grid, rounding margin, bounded result of at most 200, no worldwide nearest fallback); exact position/accuracy remains on device until deliberate check-in. Opt-in is disabled by default, stored per player/browser, revocable even while already present; no automatic browser GPS permission prompt, no location persisted by application; standard session expiry middleware unchanged. In a truncated region, suppress incomplete suggestions and preserve manual check-in. Nearby Courts/Businesses retain shared discovery behavior; business test strengthened to 10,000 unrelated published partners, with response equality. All 56 focused local Django tests plus targeted strengthened business test passed; both arrival and nearby JS regressions passed. Existing Greek translations preserved; added two consent strings. No production changes; latest GitHub CI pending. Remaining global selector/expiry work is separate; no claim of universal constant database cost.
+
+- **2026-12-20 — PFC-004/PFC-031 combined CI:** All 12 GitHub Actions pull-request workflows succeeded for `78e3ca65f545a7e9eefa0d6f007c350e5c5bb931`, including PostgreSQL Home scale and coarse arrival permission/CSRF gates, browser opt-in/revocation/precise-confirmation checks, and Nearby geo regression with 10,000 unrelated courts and 10,000 unrelated businesses. VS real-flow, CEP, P4, Friendly, Billboard, Community and migration drift checks green. Draft PR #133 pending user merge/deploy approval; no live data changes, no production latency measurements.
