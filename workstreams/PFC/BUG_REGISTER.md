@@ -3,7 +3,7 @@
 **Audit date:** 2026-12-19  
 **Source:** Diprobouthe/PFC main snapshot [`c26937368db91129e4faa8b01145a5d8ca4ccd0e`](https://github.com/Diprobouthe/PFC/commit/c26937368db91129e4faa8b01145a5d8ca4ccd0e)  
 **Owner:** Erebus / PFC workstream  
-**Status:** OPEN — no PFC production changes, no deployment, no production database access.
+**Status:** OPEN — initial audit read-only; remediation deployments recorded below. No production database access during audit.
 
 ## Scope and evidence standard
 
@@ -40,7 +40,7 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 | PFC-021 | P2 | BENCHMARK | Community reward durability and latency on commit | OPEN |
 | PFC-022 | P2 | CONFIRMED | Marketplace and task selectors scale with all eligible records | OPEN |
 | PFC-023 | P1 | BENCHMARK | Index/query-plan coverage on geospatial and growing presence tables | OPEN |
-| PFC-024 | P0 | CONFIRMED | Sensitive credential boundary: restricted follow-up | STAGED — CI pending; production unchanged |
+| PFC-024 | P0 | CONFIRMED | Sensitive credential boundary: restricted follow-up | DEPLOYED — CI passed; historical exposure review pending |
 | PFC-025 | P1 | CONDITIONAL | Legacy route authorization review (restricted follow-up) | OPEN |
 | PFC-026 | P1 | CONFIRMED | Billboard global live list and per-entry name resolution | OPEN |
 | PFC-027 | P2 | CONFIRMED | Legacy appointment response storage constraint | OPEN — verify route usage / retire or migrate |
@@ -229,3 +229,5 @@ This is the separate **PFC workstream** in Erebus-kernel, not executable PFC cod
 - **2026-12-19 — PFC-024:** Isolated maintenance patch staged in PFC draft PR #129 (six files, one commit). Seven focused regression tests added; Python syntax checked for all changed files. CI queued; no merge or deployment. Scope includes a related data minimization boundary. Prior production exposure has not been assessed. PFC-025 remains open for separate private review.
 
 - **2026-12-19 — PFC-027:** PostgreSQL CI reproduced a pre-existing incompatibility between the legacy appointment response identifier and a six-character column during regression testing. Normal team names exceed the field constraint. Evaluate whether this route is still used before changing its schema or retiring it. The security regression fixture was adjusted to exercise a supported value without changing the existing behavior; independent legacy-defect evidence retained. PR #129 initial run: 10 successful workflows, one failing regression; new run requested by a test-only commit. No production changes.
+
+- **2026-12-19 — PFC-024 deployment:** PR #129 merged as `70be691f10d7be713139db1742a7bcf6a3e0cc10` after all 11 CI workflows passed. Render deployment `dep-dcjedkl6e07s73clo5tg` confirmed live at 20:21 UTC; public home page loaded successfully and no new error-level logs appeared in the initial check. Historical exposure and separate legacy-route reviews remain open; no retrospective log cleanup or credential rotation performed.
