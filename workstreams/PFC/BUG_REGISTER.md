@@ -11,7 +11,7 @@ Repository inventory: 1166 files; 130 retrieved source, template, test and CI fi
 
 Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessarily a currently observed incident); **CONDITIONAL** = plausible correctness/security concern requiring controlled reproduction; **BENCHMARK** = design bottleneck or index/recovery hypothesis, quantify before changing. Severity P0 urgent operational review; P1 must address or explicitly resolve before large international import; P2 planned remediation; P3 lower priority. Entries remain OPEN unless a staged remediation is explicitly recorded. This public file deliberately excludes sensitive security reproduction details, personal information, credentials and production logs.
 
-**Totals:** 29 tracked items: 22 confirmed, 3 conditional, 4 benchmark/verification. 1 P0, 16 P1, 11 P2, 1 P3. These are grouped issues, not a claim of independently reproduced production bugs.
+**Totals:** 30 tracked items: 23 confirmed, 3 conditional, 4 benchmark/verification. 1 P0, 16 P1, 12 P2, 1 P3. These are grouped issues, not a claim of independently reproduced production bugs.
 
 ## Work queue
 
@@ -46,6 +46,7 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 | PFC-027 | P2 | CONFIRMED | Legacy appointment response storage constraint | OPEN — verify route usage / retire or migrate |
 | PFC-028 | P2 | CONFIRMED | Friendly state-change notification invalid reverse prefetch | OPEN |
 | PFC-029 | P1 | BENCHMARK | Smart Router legacy lab raw HTTP burst saturation and outdated A/B gate scope | OPEN |
+| PFC-030 | P2 | CONFIRMED | Duplicate TeamProfile model declaration and registry warning | IN PROGRESS |
 
 ## Evidence and acceptance criteria
 
@@ -249,3 +250,5 @@ This is the separate **PFC workstream** in Erebus-kernel, not executable PFC cod
 - **2026-12-19 — PFC-001/002/003 deployment confirmation:** PR #130 merge `cf8ae0d2974823fc2544e1b3ce1c76f6f237ff13` was confirmed live in Render deployment `dep-dcjelt59el5s739ccje0` from 20:38 UTC until superseded by PR #131. No production performance measurements claimed.
 
 - **2026-12-19 — PFC-010 deployment:** User explicitly approved release after disclosure of the unrelated historical A/B failure. PR #131 squash-merged as `145d74277a4db7b5d8b1cd3899ae52b56785476e`. Render deployment `dep-dcjffiqfngtc73dkr7vg` confirmed live at 21:33:48 UTC. Build log confirmed `Applying friendly_games.0010_reusable_join_codes... OK`; production home and `/friendly-games/join/` returned HTTP 200, and the latter contains the new `fGameId` hidden field. Initial post-live error-level logs empty. No production matches created or modified for verification; actual live code reuse not exercised. PFC-028/029 and independent concurrency/expiry reviews remain open. No reversal of the global uniqueness constraint after reuse without compatibility planning.
+
+- **2026-12-19 — PFC-030:** Render build and app startup reproduced Django RuntimeWarning `Model 'teams.teamprofile' was already registered`. Pinned [teams/models.py:765–1184](https://github.com/Diprobouthe/PFC/blob/145d74277a4db7b5d8b1cd3899ae52b56785476e/teams/models.py#L765-L1184) and [teams/models.py:1188–1605](https://github.com/Diprobouthe/PFC/blob/145d74277a4db7b5d8b1cd3899ae52b56785476e/teams/models.py#L1188-L1605) declare the class twice. Both map the same model/table; the later definition is the active exported model. The first provides an obsolete create-or-get Friendly Team helper; no calls found in repository. Preserve the active later definition, including read-only detection, without resurrecting obsolete creation, and remove only the shadowed class. Acceptance: one declaration, consistent registry and reverse relation, no migration, no warning, profile auto-creation and read-only detection regressions. No evidence of production data loss or rating corruption.
