@@ -47,8 +47,7 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 | PFC-028 | P2 | CONFIRMED | Friendly state-change notification invalid reverse prefetch | OPEN |
 | PFC-029 | P1 | BENCHMARK | Smart Router legacy lab raw HTTP burst saturation and outdated A/B gate scope | OPEN |
 | PFC-030 | P2 | CONFIRMED | Duplicate TeamProfile model declaration and registry warning | DEPLOYED — PR #132; all 9 workflows passed; startup warning absent in initial production logs |
-
-| PFC-031 | P1 | CONFIRMED | Home live-score preview and public live list materialize all active scoreboards | STAGED — PR #133, local tests passed; CI pending |
+| PFC-031 | P1 | CONFIRMED | Home live-score preview and public live list materialize all active scoreboards | STAGED — PR #133; all 12 CI workflows passed; pending merge/deploy |
 
 ## Evidence and acceptance criteria
 
@@ -268,3 +267,5 @@ This is the separate **PFC workstream** in Erebus-kernel, not executable PFC cod
 - **2026-12-19 — PFC-030 deployment:** PR #132 squash-merged as `a976825871ae5e571dce0a328bae2b669597a755`; Render deployment `dep-dcjfqivavr4c73ctio4g` live at 21:57 UTC. Logs from deployment start through 21:58:32 UTC showed no duplicate-registration warning, error-level entries or HTTP 5xx. No schema change; no live data mutation test performed.
 
 - **2026-12-20 — PFC-004 (partial) / PFC-031 staged:** [Draft PR #133](https://github.com/Diprobouthe/PFC/pull/133) (`bbf377297dfff19efc67c1b9bd038bf6180fcb29`). Removed unused full court payload from `billboard/api/defaults/` and replaced availability check with EXISTS. Automatic Home arrival hint deliberately unchanged pending decision; no new GPS transmission. Shared SQL active scoreboard selector, three-row Home preview plus exact count, 20-row public pages with category filters, updater name subquery, first-visible-page-only automatic refresh and recent-active partial index. 32 focused local Django tests passed (including 500 unrelated venues and 46 active scoreboards across 3 pages, SQL LIMIT assertions, and manual GPS regressions); PostgreSQL CI pending. No merge/deploy. PFC-004 remains open, PFC-031 staged.
+
+- **2026-12-20 — PFC-004 (partial) / PFC-031 CI:** All 12 GitHub Actions pull-request workflows passed for `bbf377297dfff19efc67c1b9bd038bf6180fcb29`, including PWA/Home scale regressions on PostgreSQL, Match history/live tracking and migration checks, nearby discovery, Billboard/Friendly/Community, and VS/P4/CEP gates. No additional model migration changes detected locally. Draft pending merge/deploy approval; Home automatic arrival policy still unresolved. No production query-plan or latency validation yet.
