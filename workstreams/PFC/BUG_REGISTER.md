@@ -9,7 +9,7 @@
 
 Repository inventory: 1166 files; 130 retrieved source, template, test and CI files (~48,235 lines) in the prioritized review. The inventory and targeted source tracing span Courts, Billboard, Home, Friendly, Practice, Community/CB (wallet, coupons and market), Matches, Tournaments, leaderboards, teams, routing/auth, event delivery and selected existing test gates. This is **static triage, not an exhaustive audit of every file or a measured performance/security assessment**. No live tests, migrations, production request tracing, or query plans were run; operational impact and current database cardinalities are unmeasured.
 
-Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessarily a currently observed incident); **CONDITIONAL** = plausible correctness/security concern requiring controlled reproduction; **BENCHMARK** = design bottleneck or index/recovery hypothesis, quantify before changing. Severity P0 urgent operational review; P1 must address or explicitly resolve before large international import; P2 planned remediation; P3 lower priority. All entries OPEN. This public file deliberately excludes sensitive security reproduction details, personal information, credentials and production logs.
+Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessarily a currently observed incident); **CONDITIONAL** = plausible correctness/security concern requiring controlled reproduction; **BENCHMARK** = design bottleneck or index/recovery hypothesis, quantify before changing. Severity P0 urgent operational review; P1 must address or explicitly resolve before large international import; P2 planned remediation; P3 lower priority. Entries remain OPEN unless a staged remediation is explicitly recorded. This public file deliberately excludes sensitive security reproduction details, personal information, credentials and production logs.
 
 **Totals:** 26 tracked items: 20 source-confirmed, 3 conditional, 3 benchmark/verification. 1 P0, 15 P1, 9 P2, 1 P3. These are grouped issues, not a claim of 26 independently reproduced production bugs.
 
@@ -40,7 +40,7 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 | PFC-021 | P2 | BENCHMARK | Community reward durability and latency on commit | OPEN |
 | PFC-022 | P2 | CONFIRMED | Marketplace and task selectors scale with all eligible records | OPEN |
 | PFC-023 | P1 | BENCHMARK | Index/query-plan coverage on geospatial and growing presence tables | OPEN |
-| PFC-024 | P0 | CONFIRMED | Sensitive credential logging: restricted follow-up | OPEN |
+| PFC-024 | P0 | CONFIRMED | Sensitive credential boundary: restricted follow-up | STAGED — CI pending; production unchanged |
 | PFC-025 | P1 | CONDITIONAL | Legacy route authorization review (restricted follow-up) | OPEN |
 | PFC-026 | P1 | CONFIRMED | Billboard global live list and per-entry name resolution | OPEN |
 
@@ -222,3 +222,7 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 This is the separate **PFC workstream** in Erebus-kernel, not executable PFC code. For each issue: preserve stable ID, description/evidence, severity, status, reproduction or benchmark, PR link, fixed commit, test evidence, deployment verification if applicable, and closure date. Status: OPEN → TRIAGED → IN_PROGRESS → FIXED_UNVERIFIED → VERIFIED/CLOSED (or DEFERRED with reason). Do not close solely on a patch or green unrelated test; never mark conditional or benchmark items as proven without evidence. Add new findings as separate IDs; update confirmed evidence and retain history. Do not include production secrets or private security details.
 
 **Next action:** establish staging baseline and address the location/presence/venue isolation foundation before bulk import. No changes to the PFC application were made.
+
+## Remediation log
+
+- **2026-12-19 — PFC-024:** Isolated maintenance patch staged in PFC draft PR #129 (six files, one commit). Seven focused regression tests added; Python syntax checked for all changed files. CI queued; no merge or deployment. Scope includes a related data minimization boundary. Prior production exposure has not been assessed. PFC-025 remains open for separate private review.
