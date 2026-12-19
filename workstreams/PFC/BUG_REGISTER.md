@@ -11,7 +11,7 @@ Repository inventory: 1166 files; 130 retrieved source, template, test and CI fi
 
 Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessarily a currently observed incident); **CONDITIONAL** = plausible correctness/security concern requiring controlled reproduction; **BENCHMARK** = design bottleneck or index/recovery hypothesis, quantify before changing. Severity P0 urgent operational review; P1 must address or explicitly resolve before large international import; P2 planned remediation; P3 lower priority. Entries remain OPEN unless a staged remediation is explicitly recorded. This public file deliberately excludes sensitive security reproduction details, personal information, credentials and production logs.
 
-**Totals:** 26 tracked items: 20 source-confirmed, 3 conditional, 3 benchmark/verification. 1 P0, 15 P1, 9 P2, 1 P3. These are grouped issues, not a claim of 26 independently reproduced production bugs.
+**Totals:** 27 tracked items: 21 confirmed, 3 conditional, 3 benchmark/verification. 1 P0, 15 P1, 10 P2, 1 P3. These are grouped issues, not a claim of 26 independently reproduced production bugs.
 
 ## Work queue
 
@@ -43,6 +43,7 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 | PFC-024 | P0 | CONFIRMED | Sensitive credential boundary: restricted follow-up | STAGED — CI pending; production unchanged |
 | PFC-025 | P1 | CONDITIONAL | Legacy route authorization review (restricted follow-up) | OPEN |
 | PFC-026 | P1 | CONFIRMED | Billboard global live list and per-entry name resolution | OPEN |
+| PFC-027 | P2 | CONFIRMED | Legacy appointment response storage constraint | OPEN — verify route usage / retire or migrate |
 
 ## Evidence and acceptance criteria
 
@@ -221,8 +222,10 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 
 This is the separate **PFC workstream** in Erebus-kernel, not executable PFC code. For each issue: preserve stable ID, description/evidence, severity, status, reproduction or benchmark, PR link, fixed commit, test evidence, deployment verification if applicable, and closure date. Status: OPEN → TRIAGED → IN_PROGRESS → FIXED_UNVERIFIED → VERIFIED/CLOSED (or DEFERRED with reason). Do not close solely on a patch or green unrelated test; never mark conditional or benchmark items as proven without evidence. Add new findings as separate IDs; update confirmed evidence and retain history. Do not include production secrets or private security details.
 
-**Next action:** establish staging baseline and address the location/presence/venue isolation foundation before bulk import. No changes to the PFC application were made.
+**Next action:** establish staging baseline and address the location/presence/venue isolation foundation before bulk import. No changes to PFC production were made.
 
 ## Remediation log
 
 - **2026-12-19 — PFC-024:** Isolated maintenance patch staged in PFC draft PR #129 (six files, one commit). Seven focused regression tests added; Python syntax checked for all changed files. CI queued; no merge or deployment. Scope includes a related data minimization boundary. Prior production exposure has not been assessed. PFC-025 remains open for separate private review.
+
+- **2026-12-19 — PFC-027:** PostgreSQL CI reproduced a pre-existing incompatibility between the legacy appointment response identifier and a six-character column during regression testing. Normal team names exceed the field constraint. Evaluate whether this route is still used before changing its schema or retiring it. The security regression fixture was adjusted to exercise a supported value without changing the existing behavior; independent legacy-defect evidence retained. PR #129 initial run: 10 successful workflows, one failing regression; new run requested by a test-only commit. No production changes.
