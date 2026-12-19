@@ -46,7 +46,7 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 | PFC-027 | P2 | CONFIRMED | Legacy appointment response storage constraint | OPEN — verify route usage / retire or migrate |
 | PFC-028 | P2 | CONFIRMED | Friendly state-change notification invalid reverse prefetch | OPEN |
 | PFC-029 | P1 | BENCHMARK | Smart Router legacy lab raw HTTP burst saturation and outdated A/B gate scope | OPEN |
-| PFC-030 | P2 | CONFIRMED | Duplicate TeamProfile model declaration and registry warning | STAGED — PR #132; local checks passed; CI pending |
+| PFC-030 | P2 | CONFIRMED | Duplicate TeamProfile model declaration and registry warning | CI VERIFIED — PR #132; all 9 workflows passed; deployment pending |
 
 ## Evidence and acceptance criteria
 
@@ -254,3 +254,5 @@ This is the separate **PFC workstream** in Erebus-kernel, not executable PFC cod
 - **2026-12-19 — PFC-030:** Render build and app startup reproduced Django RuntimeWarning `Model 'teams.teamprofile' was already registered`. Pinned [teams/models.py:765–1184](https://github.com/Diprobouthe/PFC/blob/145d74277a4db7b5d8b1cd3899ae52b56785476e/teams/models.py#L765-L1184) and [teams/models.py:1188–1605](https://github.com/Diprobouthe/PFC/blob/145d74277a4db7b5d8b1cd3899ae52b56785476e/teams/models.py#L1188-L1605) declare the class twice. Both map the same model/table; the later definition is the active exported model. The first provides an obsolete create-or-get Friendly Team helper; no calls found in repository. Preserve the active later definition, including read-only detection, without resurrecting obsolete creation, and remove only the shadowed class. Acceptance: one declaration, consistent registry and reverse relation, no migration, no warning, profile auto-creation and read-only detection regressions. No evidence of production data loss or rating corruption.
 
 - **2026-12-19 — PFC-030 staged:** Draft [PR #132](https://github.com/Diprobouthe/PFC/pull/132) (`0fb54d6a2d63de2a151c278cd449a92d5a4fd1b0`) removes the shadowed first class and preserves the active class byte-for-byte; no schema or data changes. Django `check` passed with model registration RuntimeWarning promoted to error; `makemigrations --check --dry-run` found no changes. 35 targeted local tests (34 passed; PostgreSQL-only concurrency skipped), including four new canonical-model, reverse relation, profile creation/preservation, and read-only detection checks. Existing match-history PostgreSQL workflow extended with new tests. No merge or deploy; CI pending.
+
+- **2026-12-19 — PFC-030 CI:** All 9 PR #132 workflows succeeded at `0fb54d6a2d63de2a151c278cd449a92d5a4fd1b0`, including Match history and live tracking PostgreSQL checks with four new TeamProfile regressions, VS, P4, CEP Final Four, Billboard and Community/CB gates. Full local `python manage.py test teams` ran 73 tests, all passed. No migration needed. Draft pending merge/deploy approval; production warning not yet verified removed.
