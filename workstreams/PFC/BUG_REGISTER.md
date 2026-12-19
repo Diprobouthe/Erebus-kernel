@@ -11,7 +11,7 @@ Repository inventory: 1166 files; 130 retrieved source, template, test and CI fi
 
 Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessarily a currently observed incident); **CONDITIONAL** = plausible correctness/security concern requiring controlled reproduction; **BENCHMARK** = design bottleneck or index/recovery hypothesis, quantify before changing. Severity P0 urgent operational review; P1 must address or explicitly resolve before large international import; P2 planned remediation; P3 lower priority. Entries remain OPEN unless a staged remediation is explicitly recorded. This public file deliberately excludes sensitive security reproduction details, personal information, credentials and production logs.
 
-**Totals:** 30 tracked items: 23 confirmed, 3 conditional, 4 benchmark/verification. 1 P0, 16 P1, 12 P2, 1 P3. These are grouped issues, not a claim of independently reproduced production bugs.
+**Totals:** 31 tracked items: 24 confirmed, 3 conditional, 4 benchmark/verification. 1 P0, 17 P1, 12 P2, 1 P3. These are grouped issues, not a claim of independently reproduced production bugs.
 
 ## Work queue
 
@@ -20,7 +20,7 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 | PFC-001 | P1 | CONFIRMED | GPS / I'm Here: scan of every physical complex | DEPLOYED — PR #130; CI passed; production performance unmeasured |
 | PFC-002 | P1 | CONFIRMED | Friendly venue selection: database query per complex | DEPLOYED — PR #130; CI passed; production performance unmeasured |
 | PFC-003 | P1 | CONFIRMED | Nearby Courts and Nearby Businesses: entire catalog supplied to browser | DEPLOYED — PR #130; CI passed; production performance unmeasured |
-| PFC-004 | P1 | CONFIRMED | Home presence prompt and one-tap defaults load global catalog | OPEN |
+| PFC-004 | P1 | CONFIRMED | Home presence prompt and one-tap defaults load global catalog | PARTIAL — defaults staged in PR #133; automatic arrival hint pending privacy/product decision |
 | PFC-005 | P1 | CONFIRMED | Court directory: unpaginated results and repeated per-complex ORM reads | OPEN |
 | PFC-006 | P1 | CONFIRMED | Analytics: per-venue queries and row materialization | OPEN |
 | PFC-007 | P1 | CONFIRMED | Venue selectors and creator resolve global pools | OPEN |
@@ -47,6 +47,8 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 | PFC-028 | P2 | CONFIRMED | Friendly state-change notification invalid reverse prefetch | OPEN |
 | PFC-029 | P1 | BENCHMARK | Smart Router legacy lab raw HTTP burst saturation and outdated A/B gate scope | OPEN |
 | PFC-030 | P2 | CONFIRMED | Duplicate TeamProfile model declaration and registry warning | DEPLOYED — PR #132; all 9 workflows passed; startup warning absent in initial production logs |
+
+| PFC-031 | P1 | CONFIRMED | Home live-score preview and public live list materialize all active scoreboards | STAGED — PR #133, local tests passed; CI pending |
 
 ## Evidence and acceptance criteria
 
@@ -206,6 +208,12 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 
 **Proposed remediation / acceptance:** Scope interactive lists by venue/search/pagination, maintain canonical global counters separately, batch identity resolution with anonymity intact. Compare home/Billboard counts and no codename leakage; test many live users spread across venues.
 
+### PFC-031 — Unbounded Home/live-score list (P1 · CONFIRMED)
+
+**Evidence:** [Home query](https://github.com/Diprobouthe/PFC/blob/a976825871ae5e571dce0a328bae2b669597a755/pfc_core/views.py#L144-L160) constructs all active scoreboards before template slicing; [Home template](https://github.com/Diprobouthe/PFC/blob/a976825871ae5e571dce0a328bae2b669597a755/templates/home.html#L540-L553) renders only three. [Public live list](https://github.com/Diprobouthe/PFC/blob/a976825871ae5e571dce0a328bae2b669597a755/matches/views_scoreboard.py#L176-L206) loads all active rows and resolves relations and updater names on render. User approved bounded Home and paginated View all.
+
+**Acceptance:** SQL predicate preserves active statuses and tournament precedence; exact SQL count plus at most three previews, page size 20, type filters, deterministic order with tie-breaker, no per-row updater lookup. Add recent-active partial index and verify PostgreSQL migration/tests. Existing request-driven expiration remains separate (PFC-012); counts, deep offsets, and expiry maintenance are not claimed O(1). GPS-based venue filtering deferred pending privacy/product decision. No production benchmark yet.
+
 ## Execution order / release gates
 
 1. **Urgent private review**: PFC-024 and PFC-025. Do not publish sensitive details. Separate from performance changes.
@@ -258,3 +266,5 @@ This is the separate **PFC workstream** in Erebus-kernel, not executable PFC cod
 - **2026-12-19 — PFC-030 CI:** All 9 PR #132 workflows succeeded at `0fb54d6a2d63de2a151c278cd449a92d5a4fd1b0`, including Match history and live tracking PostgreSQL checks with four new TeamProfile regressions, VS, P4, CEP Final Four, Billboard and Community/CB gates. Full local `python manage.py test teams` ran 73 tests, all passed. No migration needed. Draft pending merge/deploy approval; production warning not yet verified removed.
 
 - **2026-12-19 — PFC-030 deployment:** PR #132 squash-merged as `a976825871ae5e571dce0a328bae2b669597a755`; Render deployment `dep-dcjfqivavr4c73ctio4g` live at 21:57 UTC. Logs from deployment start through 21:58:32 UTC showed no duplicate-registration warning, error-level entries or HTTP 5xx. No schema change; no live data mutation test performed.
+
+- **2026-12-20 — PFC-004 (partial) / PFC-031 staged:** [Draft PR #133](https://github.com/Diprobouthe/PFC/pull/133) (`bbf377297dfff19efc67c1b9bd038bf6180fcb29`). Removed unused full court payload from `billboard/api/defaults/` and replaced availability check with EXISTS. Automatic Home arrival hint deliberately unchanged pending decision; no new GPS transmission. Shared SQL active scoreboard selector, three-row Home preview plus exact count, 20-row public pages with category filters, updater name subquery, first-visible-page-only automatic refresh and recent-active partial index. 32 focused local Django tests passed (including 500 unrelated venues and 46 active scoreboards across 3 pages, SQL LIMIT assertions, and manual GPS regressions); PostgreSQL CI pending. No merge/deploy. PFC-004 remains open, PFC-031 staged.
