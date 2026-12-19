@@ -46,7 +46,7 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 | PFC-027 | P2 | CONFIRMED | Legacy appointment response storage constraint | OPEN — verify route usage / retire or migrate |
 | PFC-028 | P2 | CONFIRMED | Friendly state-change notification invalid reverse prefetch | OPEN |
 | PFC-029 | P1 | BENCHMARK | Smart Router legacy lab raw HTTP burst saturation and outdated A/B gate scope | OPEN |
-| PFC-030 | P2 | CONFIRMED | Duplicate TeamProfile model declaration and registry warning | CI VERIFIED — PR #132; all 9 workflows passed; deployment pending |
+| PFC-030 | P2 | CONFIRMED | Duplicate TeamProfile model declaration and registry warning | DEPLOYED — PR #132; all 9 workflows passed; startup warning absent in initial production logs |
 
 ## Evidence and acceptance criteria
 
@@ -225,7 +225,7 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 
 This is the separate **PFC workstream** in Erebus-kernel, not executable PFC code. For each issue: preserve stable ID, description/evidence, severity, status, reproduction or benchmark, PR link, fixed commit, test evidence, deployment verification if applicable, and closure date. Status: OPEN → TRIAGED → IN_PROGRESS → FIXED_UNVERIFIED → VERIFIED/CLOSED (or DEFERRED with reason). Do not close solely on a patch or green unrelated test; never mark conditional or benchmark items as proven without evidence. Add new findings as separate IDs; update confirmed evidence and retain history. Do not include production secrets or private security details.
 
-**Next action:** establish staging baseline and address the location/presence/venue isolation foundation before bulk import. No changes to PFC production were made.
+**Next action:** establish staging baseline and address the location/presence/venue isolation foundation before bulk import. Remediation deployments are recorded below.
 
 ## Remediation log
 
@@ -256,3 +256,5 @@ This is the separate **PFC workstream** in Erebus-kernel, not executable PFC cod
 - **2026-12-19 — PFC-030 staged:** Draft [PR #132](https://github.com/Diprobouthe/PFC/pull/132) (`0fb54d6a2d63de2a151c278cd449a92d5a4fd1b0`) removes the shadowed first class and preserves the active class byte-for-byte; no schema or data changes. Django `check` passed with model registration RuntimeWarning promoted to error; `makemigrations --check --dry-run` found no changes. 35 targeted local tests (34 passed; PostgreSQL-only concurrency skipped), including four new canonical-model, reverse relation, profile creation/preservation, and read-only detection checks. Existing match-history PostgreSQL workflow extended with new tests. No merge or deploy; CI pending.
 
 - **2026-12-19 — PFC-030 CI:** All 9 PR #132 workflows succeeded at `0fb54d6a2d63de2a151c278cd449a92d5a4fd1b0`, including Match history and live tracking PostgreSQL checks with four new TeamProfile regressions, VS, P4, CEP Final Four, Billboard and Community/CB gates. Full local `python manage.py test teams` ran 73 tests, all passed. No migration needed. Draft pending merge/deploy approval; production warning not yet verified removed.
+
+- **2026-12-19 — PFC-030 deployment:** PR #132 squash-merged as `a976825871ae5e571dce0a328bae2b669597a755`; Render deployment `dep-dcjfqivavr4c73ctio4g` live at 21:57 UTC. Logs from deployment start through 21:58:32 UTC showed no duplicate-registration warning, error-level entries or HTTP 5xx. No schema change; no live data mutation test performed.
