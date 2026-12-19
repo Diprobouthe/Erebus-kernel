@@ -11,7 +11,7 @@ Repository inventory: 1166 files; 130 retrieved source, template, test and CI fi
 
 Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessarily a currently observed incident); **CONDITIONAL** = plausible correctness/security concern requiring controlled reproduction; **BENCHMARK** = design bottleneck or index/recovery hypothesis, quantify before changing. Severity P0 urgent operational review; P1 must address or explicitly resolve before large international import; P2 planned remediation; P3 lower priority. Entries remain OPEN unless a staged remediation is explicitly recorded. This public file deliberately excludes sensitive security reproduction details, personal information, credentials and production logs.
 
-**Totals:** 27 tracked items: 21 confirmed, 3 conditional, 3 benchmark/verification. 1 P0, 15 P1, 10 P2, 1 P3. These are grouped issues, not a claim of 26 independently reproduced production bugs.
+**Totals:** 28 tracked items: 22 confirmed, 3 conditional, 3 benchmark/verification. 1 P0, 15 P1, 11 P2, 1 P3. These are grouped issues, not a claim of independently reproduced production bugs.
 
 ## Work queue
 
@@ -44,6 +44,7 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 | PFC-025 | P1 | CONDITIONAL | Legacy route authorization review (restricted follow-up) | OPEN |
 | PFC-026 | P1 | CONFIRMED | Billboard global live list and per-entry name resolution | OPEN |
 | PFC-027 | P2 | CONFIRMED | Legacy appointment response storage constraint | OPEN — verify route usage / retire or migrate |
+| PFC-028 | P2 | CONFIRMED | Friendly state-change notification invalid reverse prefetch | OPEN |
 
 ## Evidence and acceptance criteria
 
@@ -237,3 +238,5 @@ This is the separate **PFC workstream** in Erebus-kernel, not executable PFC cod
 - **2026-12-19 — PFC-001/002/003 CI:** All 11 GitHub Actions pull-request workflows passed for `abb77d8b2c37b25b2bf62354084a904fe40ee7af`, including PostgreSQL geographic scale tests (10,000 unrelated remote venues, one candidate distance calculation in the designated check-in scenario), Friendly two-query venue selection, Billboard presence, migrations and VS regression. No production latency measurements or EXPLAIN validation; PFC-004 and remaining expansion gates stay open. PR remains draft; no merge or deploy.
 
 - **2026-12-19 — PFC-010:** Draft [PR #131](https://github.com/Diprobouthe/PFC/pull/131) (`28ce2a49a05b01543a70365b2544241aca85bc4b`) implements reusable four-digit codes for joinable games only, underlying permanent game IDs unchanged, bounded retries and database uniqueness for joinable reservations. Existing Smart Router and join preview/submission retain the permanent ID to reject stale entries; historically ambiguous legacy code-only links require fresh manual entry. Local Django and migration checks passed; 91 regression tests ran (90 passed, 1 PostgreSQL concurrency case skipped locally and included in CI). No data migration, merge, or deployment. Reversing the old global unique constraint after reuse would require resolving historical duplicates. PFC-011 and PFC-012 remain open for independent verification.
+
+- **2026-12-19 — PFC-028:** Local Friendly regression runs reproduced an existing invalid reverse prefetch when `notify_game_state_changed()` loads its own game object. The unchanged baseline [pfc_events/signals.py:293–329](https://github.com/Diprobouthe/PFC/blob/cf8ae0d2974823fc2544e1b3ce1c76f6f237ff13/pfc_events/signals.py#L293-L329) uses `players__player__codenames`; the ORM raises an error and the code falls back to the game-channel notification rather than normal participant-aware broadcast. Tests still pass; actual live notification impact is unmeasured. Acceptance: correct/remove the invalid prefetch, test calls both with and without preloaded game, assert equivalent intended notifications, and verify no warning. Not modified in PR #131.
