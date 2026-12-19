@@ -11,7 +11,7 @@ Repository inventory: 1166 files; 130 retrieved source, template, test and CI fi
 
 Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessarily a currently observed incident); **CONDITIONAL** = plausible correctness/security concern requiring controlled reproduction; **BENCHMARK** = design bottleneck or index/recovery hypothesis, quantify before changing. Severity P0 urgent operational review; P1 must address or explicitly resolve before large international import; P2 planned remediation; P3 lower priority. Entries remain OPEN unless a staged remediation is explicitly recorded. This public file deliberately excludes sensitive security reproduction details, personal information, credentials and production logs.
 
-**Totals:** 28 tracked items: 22 confirmed, 3 conditional, 3 benchmark/verification. 1 P0, 15 P1, 11 P2, 1 P3. These are grouped issues, not a claim of independently reproduced production bugs.
+**Totals:** 29 tracked items: 22 confirmed, 3 conditional, 4 benchmark/verification. 1 P0, 16 P1, 11 P2, 1 P3. These are grouped issues, not a claim of independently reproduced production bugs.
 
 ## Work queue
 
@@ -26,7 +26,7 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 | PFC-007 | P1 | CONFIRMED | Venue selectors and creator resolve global pools | OPEN |
 | PFC-008 | P1 | CONFIRMED | Tournament allocation has a global court fallback | OPEN |
 | PFC-009 | P1 | CONFIRMED | Import boundary: discoverability is not operational verification | OPEN |
-| PFC-010 | P1 | CONFIRMED | Finite friendly join-number namespace and unbounded retry | STAGED — PR #131; CI pending |
+| PFC-010 | P1 | CONFIRMED | Finite friendly join-number namespace and unbounded retry | STAGED — PR #131; 12 checks passed; unrelated legacy lab gate red |
 | PFC-011 | P1 | CONDITIONAL | Friendly roster join concurrency | OPEN |
 | PFC-012 | P1 | CONDITIONAL | Friendly expiration stale snapshot race | OPEN |
 | PFC-013 | P2 | CONFIRMED | Practice history recalculates every session with multiple shot queries | OPEN |
@@ -45,6 +45,7 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 | PFC-026 | P1 | CONFIRMED | Billboard global live list and per-entry name resolution | OPEN |
 | PFC-027 | P2 | CONFIRMED | Legacy appointment response storage constraint | OPEN — verify route usage / retire or migrate |
 | PFC-028 | P2 | CONFIRMED | Friendly state-change notification invalid reverse prefetch | OPEN |
+| PFC-029 | P1 | BENCHMARK | Smart Router legacy lab raw HTTP burst saturation and outdated A/B gate scope | OPEN |
 
 ## Evidence and acceptance criteria
 
@@ -240,3 +241,7 @@ This is the separate **PFC workstream** in Erebus-kernel, not executable PFC cod
 - **2026-12-19 — PFC-010:** Draft [PR #131](https://github.com/Diprobouthe/PFC/pull/131) (`28ce2a49a05b01543a70365b2544241aca85bc4b`) implements reusable four-digit codes for joinable games only, underlying permanent game IDs unchanged, bounded retries and database uniqueness for joinable reservations. Existing Smart Router and join preview/submission retain the permanent ID to reject stale entries; historically ambiguous legacy code-only links require fresh manual entry. Local Django and migration checks passed; 91 regression tests ran (90 passed, 1 PostgreSQL concurrency case skipped locally and included in CI). No data migration, merge, or deployment. Reversing the old global unique constraint after reuse would require resolving historical duplicates. PFC-011 and PFC-012 remain open for independent verification.
 
 - **2026-12-19 — PFC-028:** Local Friendly regression runs reproduced an existing invalid reverse prefetch when `notify_game_state_changed()` loads its own game object. The unchanged baseline [pfc_events/signals.py:293–329](https://github.com/Diprobouthe/PFC/blob/cf8ae0d2974823fc2544e1b3ce1c76f6f237ff13/pfc_events/signals.py#L293-L329) uses `players__player__codenames`; the ORM raises an error and the code falls back to the game-channel notification rather than normal participant-aware broadcast. Tests still pass; actual live notification impact is unmeasured. Acceptance: correct/remove the invalid prefetch, test calls both with and without preloaded game, assert equivalent intended notifications, and verify no warning. Not modified in PR #131.
+
+- **2026-12-19 — PFC-010 CI:** 12 of 13 PR #131 workflows passed at `28ce2a49a05b01543a70365b2544241aca85bc4b`, including current-head PostgreSQL Friendly presence/lifecycle (new concurrent-code and historical reuse tests), Smart Router Query, Community CB, match history, VS, P4 and Great Journey. The [Smart Router A/B workflow](https://github.com/Diprobouthe/PFC/actions/runs/50540964142) failed; investigation confirmed it checks out historical lab and fixed older router refs, **not PR #131 code**. No release gate was weakened; no merge or deployment. PFC-010 remains staged pending review.
+
+- **2026-12-19 — PFC-029:** Legacy A/B run #92 reported 500 responses for 150/300 raw concurrent HTTP bursts in both pinned versions, coinciding with 100/100 PostgreSQL connections; browser runs completed (20, 30, 50, 100 sessions, one request per user), and lower HTTP load had no errors. The test uses a historical isolated lab checkout, not the current PR head, so cannot establish current production impact or attribute failures to PFC-010. Investigate actual connection-pool behavior and error logs under controlled current-head load; preserve meaningful rate/burst guardrails; consider a separately maintained current-head benchmark. No CI threshold change or suppression.
