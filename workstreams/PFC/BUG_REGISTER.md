@@ -17,9 +17,9 @@ Evidence labels: **CONFIRMED** = behavior visible in pinned source (not necessar
 
 | ID | Priority | Evidence | Subject | Status |
 |---|---|---|---|---|
-| PFC-001 | P1 | CONFIRMED | GPS / I'm Here: scan of every physical complex | STAGED — PR #130; CI pending |
-| PFC-002 | P1 | CONFIRMED | Friendly venue selection: database query per complex | STAGED — PR #130; CI pending |
-| PFC-003 | P1 | CONFIRMED | Nearby Courts and Nearby Businesses: entire catalog supplied to browser | STAGED — PR #130; CI pending |
+| PFC-001 | P1 | CONFIRMED | GPS / I'm Here: scan of every physical complex | CI VERIFIED — PR #130; deployment pending |
+| PFC-002 | P1 | CONFIRMED | Friendly venue selection: database query per complex | CI VERIFIED — PR #130; deployment pending |
+| PFC-003 | P1 | CONFIRMED | Nearby Courts and Nearby Businesses: entire catalog supplied to browser | CI VERIFIED — PR #130; deployment pending |
 | PFC-004 | P1 | CONFIRMED | Home presence prompt and one-tap defaults load global catalog | OPEN |
 | PFC-005 | P1 | CONFIRMED | Court directory: unpaginated results and repeated per-complex ORM reads | OPEN |
 | PFC-006 | P1 | CONFIRMED | Analytics: per-venue queries and row materialization | OPEN |
@@ -233,3 +233,5 @@ This is the separate **PFC workstream** in Erebus-kernel, not executable PFC cod
 - **2026-12-19 — PFC-024 deployment:** PR #129 merged as `70be691f10d7be713139db1742a7bcf6a3e0cc10` after all 11 CI workflows passed. Render deployment `dep-dcjedkl6e07s73clo5tg` confirmed live at 20:21 UTC; public home page loaded successfully and no new error-level logs appeared in the initial check. Historical exposure and separate legacy-route reviews remain open; no retrospective log cleanup or credential rotation performed.
 
 - **2026-12-19 — PFC-001/002/003:** Draft PR #130 (`abb77d8b2c37b25b2bf62354084a904fe40ee7af`) stages the shared indexed geographical filter, source-aware single-query Friendly venue authorization, and bounded public discovery. Exact discovery location stays in browser; coarse 0.01-degree search centre is posted without application persistence. Public business directory paginated. Local Python syntax and Node assertions passed; PostgreSQL CI and synthetic 10,000-remote-venue regression pending. PFC-004 (automatic home location hint and global non-GPS selectors) remains open, to avoid changing automatic location-sharing semantics or selector behavior in this patch. Very large reported GPS accuracy still follows the existing rule; avoid claiming universally bounded work in that case. No merge or deploy.
+
+- **2026-12-19 — PFC-001/002/003 CI:** All 11 GitHub Actions pull-request workflows passed for `abb77d8b2c37b25b2bf62354084a904fe40ee7af`, including PostgreSQL geographic scale tests (10,000 unrelated remote venues, one candidate distance calculation in the designated check-in scenario), Friendly two-query venue selection, Billboard presence, migrations and VS regression. No production latency measurements or EXPLAIN validation; PFC-004 and remaining expansion gates stay open. PR remains draft; no merge or deploy.
