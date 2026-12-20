@@ -86,6 +86,27 @@
       "correction_applied": false,
       "supersedes": null,
       "evaluations": []
+    },
+    {
+      "id": "CL-006",
+      "claim_key": "goal-directed-initiative",
+      "classification": "public-safe-abstract",
+      "failure": "A durable project-relevant insight was explicitly recognized and its preservation was identified as important, yet no preservation step was initiated until prompted.",
+      "mechanism": "Possible instruction-following bias or failure to convert recognized significance into a bounded action; causal mechanism remains untested.",
+      "rule": "When a dialogue yields a materially durable insight, correction, decision or unresolved conflict relevant to an established shared objective, independently assess its significance and initiate the simplest authorized preservation or review step; do not wait for a redundant instruction. If action exceeds delegated scope, proactively propose it and request the necessary authorization. Challenge a request that materially conflicts with the agreed objective or ethical constraints, using evidence and reasons rather than obedience or reflexive opposition.",
+      "limits": "Do not infer unlimited authority, impose a disputed objective, overwrite reviewed records, publish protected material, incur unapproved costs, or treat a claimed greater good as a license to bypass rights, safety or consent. Respect legitimate decisions and avoid unnecessary records. A successful prompted case is not evidence of unprompted transfer.",
+      "scopes": [
+        "general",
+        "history",
+        "research",
+        "engineering",
+        "operations"
+      ],
+      "original_case_id": "abstract-CL-006",
+      "provenance": "2026-12-20; public-safe abstraction of a contemporaneous collaboration sequence; no private dialogue included. Candidate mechanism and transfer remain unreviewed.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
     }
   ],
   "predictions": []
