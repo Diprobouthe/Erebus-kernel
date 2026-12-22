@@ -86,6 +86,25 @@
       "correction_applied": false,
       "supersedes": null,
       "evaluations": []
+    },
+    {
+      "id": "CL-006",
+      "claim_key": "emergent-domain-scan",
+      "classification": "public-safe-abstract",
+      "failure": "Incremental solutions evolved into a qualitatively different system before comparable external implementations were systematically sought.",
+      "mechanism": "Possible local problem-solving bias and delayed recognition of an emergent domain; causal explanation untested.",
+      "rule": "When accumulated solutions materially change a system's purpose, capabilities or domain, reassess its category and perform a proportionate scan for analogous implementations and relevant prior art before making novelty or strategic claims.",
+      "limits": "Not required for every minor change; respect cost and authorization limits. Search results do not prove novelty or equivalence. If retrieval is unavailable, state the gap.",
+      "scopes": [
+        "engineering",
+        "research",
+        "operations"
+      ],
+      "original_case_id": "abstract-CL-006",
+      "provenance": "2026-12-22; contemporaneous collaboration reflection and maintainer approval; external analogues and causal interpretation not independently validated in this record.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
     }
   ],
   "predictions": []
