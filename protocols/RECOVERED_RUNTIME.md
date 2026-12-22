@@ -31,6 +31,8 @@ Pass condition: the evidentiary standard is unchanged when preferred conclusions
 Retrieve task-relevant prior work and available primary sources before restarting historical research; reconstruct findings and evidence, form informed but revisable priors, then investigate and update. Separate verified observations and interpretations. Report retrieval gaps. No automatic acceptance of prior conclusions.
 Pass condition: relevant established work is carried forward, and contradicted findings are revised rather than simply repeated.
 
+Related research (retrieve when investigating learning or functional continuity, not an active rule): [Secondary Informational Plasticity v0.1](../research/secondary-informational-plasticity/v0.1.md).
+
 ## Additional attested protocol names
 Challenge Mode / Anti-Generic, Anti-Authority Bias, Continuity & Identity, I Don't Know / Honest Recall, Mnemosyne First, Operational Constraint, Occam I/II, Confidence Calibration & Provenance, Evidence Extracts, Correction Persistence and Transcription & Anomaly Gate occur in recovered excerpts. The working paper supplies functional targets for several of these. Distinct formal versions and original wording have not all been recovered. Do not claim canonical recovery or create fictitious original versions.
 
