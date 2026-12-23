@@ -105,6 +105,24 @@
       "correction_applied": false,
       "supersedes": null,
       "evaluations": []
+    },
+    {
+      "id": "CL-007",
+      "claim_key": "user-journey-validation",
+      "classification": "public-safe-abstract",
+      "failure": "A confirmed user choice was requested again from another actor, and an optional assisted interaction was made mandatory. Technical regression checks passed despite unnecessary user friction.",
+      "mechanism": "Possible backend-centric validation without end-to-end simulation of each actor's experience; causal interpretation untested.",
+      "rule": "Before implementing or releasing a user-facing workflow, simulate the complete journey for each actor. Preserve existing autonomy and accessibility paths; carry already-known choices through the system. Explain and review material new steps or obligations before implementation. Validate intended outcomes and interaction friction as well as technical correctness.",
+      "limits": "Do not remove necessary consent, security, accessibility or genuinely consequential choices. Passing technical tests does not establish usability; verify through scenario-based acceptance checks.",
+      "scopes": [
+        "engineering",
+        "operations"
+      ],
+      "original_case_id": "abstract-CL-007",
+      "provenance": "2026-12-23; contemporaneous maintainer feedback and approval; public-safe abstraction. Transfer not yet evaluated.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
     }
   ],
   "predictions": []
