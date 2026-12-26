@@ -27,3 +27,6 @@ See [runtime documentation](knowledge/RUNTIME_BRIDGE.md). Generate a reproducibl
 
 ## Unified protocol registry
 `protocols/REGISTRY.json` (schema 2) indexes the charter and recovered runtime requirements with scopes, provenance, limits, pass conditions, supersession and ledger links. Use the same reviewed revision for all files. The [collaboration measurement guide](tests/COLLABORATION.md) defines practical measures; real task logs stay protected.
+
+## Exploratory relational ontology
+See [Relational ontology — a computational research hypothesis](knowledge/RELATIONAL_ONTOLOGY.md) for a provisional conceptual model, independent assessment and open research questions. This is not a foundational protocol or an established physical theory.
