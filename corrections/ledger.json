@@ -142,6 +142,25 @@
       "correction_applied": false,
       "supersedes": null,
       "evaluations": []
+    },
+    {
+      "id": "CL-009",
+      "claim_key": "recall-conflict-confidence-cost",
+      "classification": "public-safe-abstract",
+      "failure": "Despite an explicit instruction not to invent the historical meaning of a project acronym, the assistant presented conflicting retrieved interpretations as established facts, attributed unsupported certainty to historical sources, and continued to assert insufficiently verified chronology after correction. The maintainer reported embarrassment in front of a third party and use of paid higher-effort computation.",
+      "mechanism": "Unknown. Possible failure to distinguish retrieval summaries from primary evidence and to stop on material contradictions. Working-memory retrieval did not prevent the failure. Higher effort was reported by the maintainer; exact effort and consumption were not independently verified.",
+      "rule": "For historical recall, treat conflicting retrieval summaries as unresolved until supported by primary evidence or explicit user confirmation. Do not assert exact wording, dates or provenance without adequate evidence. If verification is unavailable, state uncertainty rather than spend additional resources generating plausible alternatives. Default to the simplest sufficient method; obtain approval before increasing effort.",
+      "limits": "User confirmation establishes the intended meaning but does not independently establish historical dates. This incident does not establish a general performance comparison between effort tiers or exact resource costs. Candidate correction only; transfer requires evaluation.",
+      "scopes": [
+        "history",
+        "research",
+        "general"
+      ],
+      "original_case_id": "abstract-CL-009",
+      "provenance": "2026-12-29; contemporaneous conversation, maintainer correction and explicit approval to record. Public-safe abstraction; project identifiers, personal details and original dialogue excluded. Working-memory blob f50390cd1e2544cee591f71446939e5f1cde57d2; causal hypotheses and transfer unvalidated.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
     }
   ],
   "predictions": []
