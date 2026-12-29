@@ -12,6 +12,6 @@ Input JSON fields:
 
 Keep source IDs, forecast timestamps, resolution evidence, channel, context and parameter provenance in the authorized source records. The v0.1 CLI does not enforce these historical constraints or estimate sensitivity from data. No automatic multiplication of likelihood ratios. No consensus penalty. Coverage bounds are criterion satisfaction bounds, not probability of truth. Brier and bias require resolved outcomes; small samples are not robust calibration.
 
-Only synthetic inputs belong in the public kernel. Real records require explicitly authorized protected storage and minimal data. Do not log or upload private reports via the synthetic workflow. No real records have been admitted yet.
+Synthetic inputs and explicitly authorized, distilled public-safe real records may belong in the public kernel. Exclude protected disputes, administrative books, credentials and confidential third-party data. Other real records require authorized protected storage and data minimization. Do not log or upload private reports via the synthetic workflow. No real records have been admitted yet.
 
 GitHub Actions runs tests and generates the synthetic example on relevant pushes. Retrieve the matching run logs or artifact, record the commit, and distinguish actual execution from manual calculation. Artifacts expire after seven days. The bootstrap is a manual retrieval route, not a runtime hook.
