@@ -8,12 +8,28 @@ from .runtime import packet, digest
 
 CARD = "protocols/WORKING_MEMORY.md"
 
-def working_memory(root, scopes, focus=(), limit=3):
+STATE_FIELDS = ("task_id", "objective", "decisions", "last_verified_result", "blocker", "next_action")
+
+def validate_state(state, task_id):
+    """Explicit task-local snapshot; never persisted by this module."""
+    require(isinstance(state, dict) and set(state) == set(STATE_FIELDS),
+            "invalid task state fields")
+    require(isinstance(task_id, str) and bool(task_id.strip()), "task ID required")
+    require(all(isinstance(v, str) for v in state.values()), "state fields must be strings")
+    require(state["task_id"] == task_id, "task state belongs to another task")
+    require(bool(state["objective"].strip()) and bool(state["next_action"].strip()),
+            "objective and next action required")
+    require(sum(len(v.split()) for v in state.values()) <= 200, "task state exceeds 200 words")
+    return dict(state)
+
+def working_memory(root, scopes, focus=(), limit=3, state=None, task_id=None):
     root = Path(root)
     require(len(focus) <= 4 and len(set(focus)) == len(focus),
             "select at most four distinct detailed protocols")
     p = packet(root, scopes, limit)
     raw = (root / CARD).read_bytes()
+    require(len(raw.decode("utf-8").split()) < 300, "core card exceeds word budget")
+    require((state is None) == (task_id is None), "state and task ID must be supplied together")
     selected = p["protocols"]
     available = {r["id"]: r for r in selected["agreed"] + selected["working_summaries"]}
     require(set(focus) <= set(available), "focus protocol is not selectable in task scope")
@@ -35,6 +51,8 @@ def working_memory(root, scopes, focus=(), limit=3):
         },
         "note": "Explicit selection, not automatic activation. Retrieve further relevant rules or full packet when needed. No behavioural gain is established."
     }
+    if state is not None:
+        payload["task_state"] = validate_state(state, task_id)
     return {**payload, "packet_digest": digest(payload)}
 
 def main():
@@ -42,8 +60,11 @@ def main():
     parser.add_argument("--scope", action="append", required=True)
     parser.add_argument("--focus", action="append", default=[])
     parser.add_argument("--limit", type=int, default=3)
+    parser.add_argument("--state", type=Path, help="Explicit local task snapshot; not written by this tool")
+    parser.add_argument("--task-id")
     args = parser.parse_args()
-    print(json.dumps(working_memory(ROOT, args.scope, args.focus, args.limit),
+    state = json.loads(args.state.read_text(encoding="utf-8")) if args.state else None
+    print(json.dumps(working_memory(ROOT, args.scope, args.focus, args.limit, state, args.task_id),
                      ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
