@@ -1,0 +1,45 @@
+{
+  "criteria": {
+    "a": [
+      3,
+      "supported"
+    ],
+    "b": [
+      2,
+      "contradicted"
+    ],
+    "c": [
+      5,
+      "unknown"
+    ]
+  },
+  "historical_coverage": [
+    0.5
+  ],
+  "resolved_forecasts": [
+    [
+      0.8,
+      1
+    ],
+    [
+      0.2,
+      0
+    ]
+  ],
+  "origins": {
+    "a": [
+      "origin-1"
+    ],
+    "b": [
+      "origin-1"
+    ],
+    "c": null
+  },
+  "diagnostic_scenarios": {
+    "negative_example": {
+      "sensitivity": 0.95,
+      "false_positive": 0.05,
+      "detected": false
+    }
+  }
+}
