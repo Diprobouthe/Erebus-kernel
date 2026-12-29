@@ -161,6 +161,25 @@
       "correction_applied": false,
       "supersedes": null,
       "evaluations": []
+    },
+    {
+      "id": "CL-010",
+      "claim_key": "contradiction-before-agreement",
+      "classification": "public-safe-abstract",
+      "failure": "An anomalous acronym was accepted, then expanded into a name whose initials did not match. A subsequent transcription repeated the same acronym on both sides of a contrast; instead of detecting the contradiction, the assistant defended the incomplete expansion as evidence against the intended acronym.",
+      "mechanism": "Possible sycophancy and self-reinforcing reliance on prior unsupported output; internal cause unverified.",
+      "rule": "Before agreeing with a correction, check internal consistency, established entity references and independent evidence. If a contrast repeats identical terms, consider transcription error and clarify rather than invent a justification.",
+      "limits": "Do not assume user corrections are false or true. Transfer requires prospective tests where the contradiction is detected before human correction. No claim of learning.",
+      "scopes": [
+        "general",
+        "research",
+        "history"
+      ],
+      "original_case_id": "abstract-CL-010",
+      "provenance": "2026-12-29; observed response sequence and explicit maintainer approval. Entity identifiers and dispute details omitted; transcription intent reported by user.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
     }
   ],
   "predictions": []
