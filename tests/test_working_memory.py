@@ -34,3 +34,28 @@ class WorkingMemoryTests(unittest.TestCase):
         self.assertEqual(p["corrections"]["rules"], full["corrections"]["rules"])
         self.assertEqual(p["corrections"]["withheld_count"], len(full["corrections"]["withheld"]))
         self.assertEqual(p["corrections"]["omitted_by_limit"], full["corrections"]["omitted_by_limit"])
+
+    def test_task_snapshot_isolated(self):
+        state = dict(task_id="task-a", objective="Verify engine", decisions="Instant",
+                     last_verified_result="Code written", blocker="Tests pending",
+                     next_action="Run tests")
+        p = working_memory(ROOT, ["general"], state=state, task_id="task-a")
+        self.assertEqual(p["task_state"], state)
+        self.assertEqual(p["packet_digest"], digest({k:v for k,v in p.items() if k != "packet_digest"}))
+        self.assertNotIn("task_state", working_memory(ROOT, ["general"]))
+        with self.assertRaises(ValueError):
+            working_memory(ROOT, ["general"], state=state, task_id="task-b")
+        with self.assertRaises(ValueError):
+            working_memory(ROOT, ["general"], state=state)
+        for change in ({"next_action": ""}, {"objective": "word " * 201}, {"extra": "x"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                working_memory(ROOT, ["general"], state={**state, **change}, task_id="task-a")
+
+    def test_task_snapshot_replaces_previous(self):
+        state = dict(task_id="a", objective="Verify", decisions="", last_verified_result="old",
+                     blocker="", next_action="Test")
+        first = working_memory(ROOT, ["general"], state=state, task_id="a")
+        second = working_memory(ROOT, ["general"], state={**state, "last_verified_result":"new"}, task_id="a")
+        self.assertEqual(first["task_state"]["last_verified_result"], "old")
+        self.assertEqual(second["task_state"]["last_verified_result"], "new")
+        self.assertNotEqual(first["packet_digest"], second["packet_digest"])
