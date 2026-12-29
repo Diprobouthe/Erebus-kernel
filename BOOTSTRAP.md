@@ -26,3 +26,7 @@ Consult `knowledge/INDEX.md` for task-relevant reusable knowledge and active res
 ## Experimental evidence calibration
 
 For quantitative evidence or forecast assessment, consult `calibration/README.md`. Use the deterministic report CLI on authorized inputs, or retrieve the actual matching GitHub Actions report and its run/commit provenance. Synthetic reports are tests, never historical calibration. Do not substitute completeness, agreement or diagnostic scenarios for truth probabilities. Missing parameters and unresolved outcomes remain unknown. Do not claim automatic execution or persistent learning from this manual route.
+
+## Experimental prompt review (opt-in)
+
+When the user activates Prompt Review, retrieve `experiments/PROMPT_REVIEW.md` and follow its manual two-turn procedure. Default off in new conversations. Keep the review visible and concise; preserve intent and authorization. A period activates only the pending reviewed task. No automatic enforcement or demonstrated improvement is claimed.
