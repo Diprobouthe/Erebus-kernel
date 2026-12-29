@@ -69,3 +69,32 @@ def effective_sample_size(weights):
     scale = max(values)
     normalized = [w/scale for w in values]
     return fsum(normalized)**2 / fsum(w*w for w in normalized)
+
+def provenance_groups(records):
+    """Group evidence IDs sharing any known original source, transitively.
+    records maps evidence ID to iterable of original source IDs, or None.
+    Unknown provenance is reported separately, never counted as independent.
+    Distinct groups are candidates for independence, not proof of it.
+    """
+    groups = []
+    unknown = []
+    for evidence_id, origins in sorted(records.items()):
+        if isinstance(origins, str):
+            raise ValueError("Origins must be a collection of IDs")
+        roots = set(origins or ())
+        if any(not isinstance(x, str) or not x.strip() for x in roots):
+            raise ValueError("Invalid origin ID")
+        if not roots:
+            unknown.append(evidence_id)
+            continue
+        members = {evidence_id}
+        remaining = []
+        for old_roots, old_members in groups:
+            if roots & old_roots:
+                roots |= old_roots
+                members |= old_members
+            else:
+                remaining.append((old_roots, old_members))
+        groups = remaining + [(roots, members)]
+    return {"groups": sorted([sorted(members) for _, members in groups]),
+            "unknown": unknown}
