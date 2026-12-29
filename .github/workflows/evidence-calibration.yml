@@ -1,0 +1,29 @@
+name: Evidence calibration
+on:
+  push:
+    paths:
+      - 'kernel/evidence_calibration.py'
+      - 'kernel/calibration_report.py'
+      - 'tests/test_evidence_calibration.py'
+      - 'calibration/example.json'
+      - '.github/workflows/evidence-calibration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run regression tests
+        run: python3 -m unittest discover -s tests -p test_evidence_calibration.py -v
+      - name: Generate synthetic report
+        run: |
+          python3 -m kernel.calibration_report calibration/example.json calibration-report.json
+          cat calibration-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-calibration-report
+          path: calibration-report.json
+          retention-days: 7
