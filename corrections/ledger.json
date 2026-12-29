@@ -180,6 +180,25 @@
       "correction_applied": false,
       "supersedes": null,
       "evaluations": []
+    },
+    {
+      "id": "CL-011",
+      "claim_key": "verified-before-after-baseline",
+      "classification": "public-safe-abstract",
+      "failure": "When asked to demonstrate the effect of a new mechanism, the assistant presented an existing working-memory retrieval practice as part of the improvement, creating a misleading before/after contrast. The maintainer identified the discrepancy; no behavioural improvement had been established.",
+      "mechanism": "Unknown; possible contrast-generation or self-justification bias. Working-memory retrieval occurred during the response, after the initial contrast had already been presented.",
+      "rule": "Before claiming improvement, independently establish the previous and current capabilities and separate implementation, execution and measured outcomes. Do not construct a favourable baseline or infer behavioural improvement from software tests.",
+      "limits": "Candidate correction only. Evaluate prospective transfer before human intervention. Do not infer intent or frequency from this incident.",
+      "scopes": [
+        "general",
+        "engineering",
+        "research"
+      ],
+      "original_case_id": "abstract-CL-011",
+      "provenance": "2026-12-29; observed response sequence and maintainer-approved public-safe abstraction. No private dialogue included.",
+      "correction_applied": false,
+      "supersedes": null,
+      "evaluations": []
     }
   ],
   "predictions": []
