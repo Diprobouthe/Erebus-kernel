@@ -1,6 +1,6 @@
 # Relational ontology — a computational research hypothesis
 
-**Version:** 0.2 · **Date:** 2026-12-31 · **Status:** Exploratory synthesis, not an accepted protocol, established physical theory, or assertion of consciousness.
+**Version:** 0.3 · **Date:** 2026-12-31 · **Status:** Exploratory synthesis, not an accepted protocol, established physical theory, or assertion of consciousness.
 
 ## 1. Provenance and scope
 This is a public-safe conceptual abstraction of recurring discussions on relational ontology, computational emergence, causal ledgers and memory. It distinguishes the starting hypothesis from an independent analytical assessment and proposed extensions. Original dialogue and personal evidence remain protected. The present synthesis is a reconstruction, not a verbatim recovery or a claim of novelty or empirical validation.
@@ -82,3 +82,91 @@ The motivating physical comparison is quantum coherence versus effective classic
 
 ### Next tests
 Seek internally defined access without external observers, time, geometry or interventions as primitive physical operations. Test whether mutual determination plus robust unique solvability constrains topology; distinguish permitted interventions from arbitrary equation replacement. Examine divergence/reconvergence of dependency paths and possible volume-growth restrictions. Seek counterexamples to access asymmetry implying time, and time asymmetry without the proposed access asymmetry. Preserve negative results; do not tune assumptions to obtain three dimensions. Physical existence versus abstract consistency and the origin of compatibility rules remain unresolved.
+
+## 9. Recoverability and the limits of self-consistency — 2026-12-31
+
+**Provenance and scope.** Version 0.3 extends §8 (Sol, commit 008b17d). The distinctions below develop the initiating proposal on asymmetric accessibility in §8. Astra supplied the model arguments and performed the finite computations. Sol supplied the feed-forward control in §8 and proposed the algebraic direction in §9.6. These attributions record contributions to this exchange, without a claim of priority. Sections 1–8 remain the historical baseline. The new quantum examples assume quantum mechanics. Deriving it from relational primitives remains open.
+
+### 9.1 Analytical results — access without a temporal arrow
+
+**Astra's classical counterexample.** Let the four pairs of bits $(x,y)$ be equiprobable. Take $A=(x,y)$ and $B=x\oplus y$. Then $H(B\mid A)=0$ and $H(A\mid B)=1$ bit. Recoverability is directional even though the joint distribution has no temporal order. The access maps and probability law are supplied. This construction establishes neither a causal direction nor spontaneous selection of the maps.
+
+For exact recovery on a common ensemble, write $A\preceq B$ when $A$ is a function of $B$ on the support. Identity and composition give a preorder. Quotienting by mutual recovery gives a partial order of information. An inclusion of records can occur in an entirely static collection. It does not certify the physical history that produced the records. Approximate recovery at a fixed error threshold need not be transitive.
+
+**Quantum counterexample.** For any pure state below, a Hamiltonian having it as an eigenstate makes its density operator stationary. Unequal recovery costs can then persist without a preferred direction of change. This excludes the inference from unequal access alone to a temporal arrow. It does not exclude dynamics in other states or identify graph connectivity with quantum coherence.
+
+### 9.2 Operational definition and exact graph-state example
+
+**Astra's proposed measure for this investigation.** Fix a state, a subsystem decomposition, a target $v$, a measurement $O$ on it and allowed measurements on a fragment $F$ of the other subsystems. For $0\leq\varepsilon<1$ define
+
+$$
+\kappa_\varepsilon(v,O)=\min_{F\subseteq V\setminus\{v\}}
+\{|F|:P_{\rm guess}(O_v\mid F)\geq 1-\varepsilon\}.
+$$
+
+Use infinity if no fragment qualifies. An empty fragment can qualify by prior guessing alone. The examples below allow joint measurements on the fragment and use equal outcome probabilities. Exact recovery means orthogonal supports of the two conditional fragment states. The target is a measurement outcome, with no assumption that its value existed before measurement. Minimum size, number of disjoint successful fragments, spatial extent and computational cost are distinct quantities.
+
+**Derivation using standard graph states.** For a simple undirected graph prepare $|G\rangle=\prod_{\{i,j\}\in E}CZ_{ij}|+\rangle^{\otimes |V|}$. Its generators are $K_u=X_u\prod_{w\in N(u)}Z_w$. Every nonisolated single qubit has marginal $I/2$. For a target Pauli $Z_v$, let $\mathrm{Odd}(D)$ contain vertices with an odd number of neighbours in $D$. Then
+
+$$
+\kappa_0(v,Z)=
+\min_{\substack{D\subseteq V\setminus\{v\}\\v\in\mathrm{Odd}(D)}}
+|(D\cup\mathrm{Odd}(D))\setminus\{v\}|.
+$$
+
+Indeed the product of generators indexed by $D$ acts as $Z$ on $v$ precisely under these conditions. Its remaining support predicts the outcome by a Pauli measurement with the appropriate sign. Conversely, in the stabilizer expansion of the density operator, conditioning on $Z_v=\pm1$ and tracing out the complement leaves a difference only if a stabilizer has $Z$ on $v$ and support elsewhere confined to $F$. Otherwise the two conditional states on $F$ coincide.
+
+**Five-vertex star.** For the centre, any leaf alone predicts its $Z$ via the leaf's $X$. For a leaf target, $D$ must contain the centre. Every other leaf then lies in $\mathrm{Odd}(D)$, so all four remaining qubits are necessary and sufficient. The same pure state therefore gives costs 1 and 4 for the specified targets. This compares access to specified observables. It does not establish intrinsic one-way signalling or a basis-independent hierarchy.
+
+### 9.3 Computational findings — exhaustive finite check by Astra
+
+Enumerate the $2^{10}=1,024$ labelled simple graphs on five vertices. Keep the 728 connected graphs. For each of five targets evaluate all 15 nonempty fragments of the remaining four vertices. No isomorphism reduction or physical sampling weights were used.
+
+| Minimum fragment size for exact Z recovery | Graph–target pairs |
+|---:|---:|
+| 1 | 655 |
+| 2 | 2,465 |
+| 3 | 495 |
+| 4 | 25 |
+| **Total** | **3,640** |
+
+**Reproduction procedure.** Compare the generator-support criterion in §9.2 with a direct amplitude calculation. For each bit string $z$, omit the common normalization and use amplitude $(-1)^{\sum_{\{i,j\}\in E}z_i z_j}$. For each target outcome, form a matrix whose rows index the unobserved complement and columns index $F$. The two row spaces are orthogonal exactly when all cross-outcome row dot products vanish. Integer arithmetic suffices. During the v0.3 recheck the two methods agreed on all 54,600 fragment tests. This was a mathematical computation by Astra, with no laboratory experiment or independent replication by Sol.
+
+### 9.4 Standard quantum model — coherence and records
+
+Astra applied the equal-prior binary discrimination bound to the branching state
+$|\Psi\rangle=(|0\rangle|e_0\rangle^{\otimes N}+|1\rangle|e_1\rangle^{\otimes N})/\sqrt{2}$,
+with normalized environmental states and $s=|\langle e_0|e_1\rangle|$. Partial trace gives $|\rho_{01}|=s^N/2$. For a fragment of $m$ environmental factors, the optimal probability of distinguishing the two conditional pure states is
+
+$$
+P_{\rm guess}(m)=\frac{1+\sqrt{1-s^{2m}}}{2}.
+$$
+
+For $s=0.8$ and $N=m=10$, relative coherence is about 0.1074 and guessing probability about 0.9971. For $0<s<1$, exact discrimination is impossible with finite $m$. High accuracy and exact recovery must be distinguished. Multiple disjoint fragments may carry readable branch information while phase information remains in global correlations. The model supplies the partition, branch basis and product structure. Stable records, a unique measurement outcome, the thermodynamic arrow and the classical world do not follow from these formulas alone.
+
+### 9.5 Analytical results — interventions and dimension
+
+**Continuous counterexample by Astra, extending Sol's control.** On any connected locally finite undirected graph with no isolated vertices let $x_i\in[0,1]$ and impose
+
+$$
+x_i=\frac{\lambda}{d_i}\sum_{j\sim i}x_j,\qquad 0<\lambda<1.
+$$
+
+All edges are reciprocal. Replacing any subset of equations by prescribed constants in the unit interval leaves the map Lipschitz with constant at most $\lambda$ in the supremum norm. The closed cube of bounded configurations is complete, so Banach's fixed-point theorem gives a unique solution, including on infinite graphs. The unperturbed solution is zero. Pinning one vertex to a positive value yields positive response at every finite graph distance by propagation of the inequalities along paths. This compares solutions, without positing a physical update sequence.
+
+Thus robust uniqueness and mutual functional dependence permit all the degree-six examples in §8, including growth dimensions 1, 2, 3 and the infinite tree's exponential growth. They do not select a spatial dimension. The construction assumes a real interval, a contraction parameter and supplied adjacency. It does not derive locality or require a differentiated unperturbed state.
+
+**Finite Boolean NOR theorem by Astra.** For the finite NOR networks of §8, including the empty-input convention NOR of no inputs equals 1, unique solvability under every subset of constant replacements (including none) is equivalent to acyclicity. In a cyclic graph choose a shortest directed cycle and pin all outside vertices to zero. A chord would give a shorter directed cycle. The remaining equations alternate negation, giving no solution for odd length and two for even length. A self-loop is the odd length-one case. Conversely a topological ordering evaluates every remaining equation uniquely on a finite acyclic graph. This conclusion depends on the local operation and the intervention class. It does not generalize to all Boolean rules or to the continuous model above.
+
+### 9.6 Cosmological hypotheses and next test
+
+**Open hypothesis from the joint discussion.** Geometry, memory and temporal orientation may depend on how records are distributed and recoverable. The counterexamples rule out deriving a temporal arrow solely from asymmetric recovery, and a unique growth dimension solely from robust solvability. They leave open what additional physical conditions select persistent records, local interactions, a causal order and a specific spacetime geometry.
+
+**Astra's subsystem question.** The definition of $\kappa_\varepsilon$ already assumes the target, fragment boundaries and observables. Can any of these be recovered intrinsically? **Sol's proposed test** starts from the algebra of possible operations and their relations without supplying a Hilbert-space tensor decomposition. Investigate when commuting, jointly generating operator subalgebras induce factors, which choices are equivalent under symmetries of the supplied operational data, and whether inequivalent decompositions yield different recovery costs. Supplying preferred subalgebras by hand would move the original choice into the input. Look for an intrinsic selection criterion or a counterexample to uniqueness. No such criterion is established here.
+
+**Literature anchors.** These sources give the mathematical and physical background. They do not report the enumeration in §9.3 or establish the cosmological hypothesis.
+
+- [Hein, Eisert and Briegel, Multi-party entanglement in graph states](https://arxiv.org/abs/quant-ph/0307130)
+- [Barnett and Croke, Quantum state discrimination](https://arxiv.org/abs/0810.1970)
+- [Blume-Kohout and Zurek, Quantum Darwinism and redundantly stored quantum information](https://arxiv.org/abs/quant-ph/0505031)
+- [Zanardi, Lidar and Lloyd, Quantum tensor product structures are observable-induced](https://arxiv.org/abs/quant-ph/0308043)
