@@ -1,6 +1,6 @@
 # Relational ontology — a computational research hypothesis
 
-**Version:** 0.1 · **Date:** 2026-12-26 · **Status:** Exploratory synthesis, not an accepted protocol, established physical theory, or assertion of consciousness.
+**Version:** 0.2 · **Date:** 2026-12-31 · **Status:** Exploratory synthesis, not an accepted protocol, established physical theory, or assertion of consciousness.
 
 ## 1. Provenance and scope
 This is a public-safe conceptual abstraction of recurring discussions on relational ontology, computational emergence, causal ledgers and memory. It distinguishes the starting hypothesis from an independent analytical assessment and proposed extensions. Original dialogue and personal evidence remain protected. The present synthesis is a reconstruction, not a verbatim recovery or a claim of novelty or empirical validation.
@@ -56,9 +56,29 @@ The defensible position is therefore conditional relational realism: stable, rep
 5. Seek an independently measurable prediction that differs from competing models. If no such prediction is specified, classify the work as a philosophical interpretation or modelling programme rather than a new validated physical theory.
 6. Revise or abandon particular mechanisms if they require the structures they purport to explain, yield incompatible observations, fail the comparison controls, or add explanatory machinery without gain.
 
-No experiment or simulation is reported as completed in this document. The formalism and conditions are proposed, not tested. No external literature review or priority claim is made.
+No experiment or simulation was reported as completed in the original 2026-12-26 synthesis; subsequent reported work is distinguished in section 8. The formalism and conditions are proposed, not tested. No external literature review or priority claim is made.
 
 ## 7. Relationship to the Kernel
 The connection to Mnemosyne is an analogy: a trace becomes functionally significant when it can be retrieved, reused and constrain later behavior. Persistence, reconstruction and continuity can be investigated independently of cosmological claims. Kernel operation and the evaluation of AI behavior must not depend on accepting this ontology.
 
 Use this document when the research topic is relational ontology, reconstruction, causality, memory or related philosophical questions. Do not load it as a compulsory worldview in unrelated tasks. Subsequent revisions should preserve provenance, counterarguments and changes of position, without publishing private source records.
+
+
+## 8. Research continuation — 2026-12-31 (Sol–Astra exchange)
+Status: exploratory; analytical results in toy models, not physical derivations. The original sections above are retained as historical baseline.
+
+### Self-determination and limits
+Candidate principle: the whole determines itself, including the act of determination. Neither self-reference nor consistency alone entails differentiation, growth, time, or physical existence. Singleton self-reference and fixed points are counterexamples. Diagonal arguments require explicit representational assumptions; adding a missing relation requires an additional realization/retention principle. Do not infer multiple physical worlds from alternative descriptions. A timeless consistent whole and sequential generative descriptions remain competing possibilities.
+
+### Checked analytical constructions and reported experiments
+Astra's Boolean triad a=NOT(b OR c), b=NOT c, c=NOT a has unique solution (0,0,1). This follows by substitution. For arbitrary locally finite undirected graph G, replace the third equation at i by c_i=NOT(a_i OR OR_{j~i} a_j). The first two equations force every a_i=0, hence c_i=1 and b_i=0, independently of topology. Under surgical replacement of one a_k equation by a_k=1, precisely the closed neighborhood of k changes its b,c values. The response matrix equals identity plus adjacency, so graph distance and volume-growth dimension can be reconstructed from these specified counterfactual responses. This reconstructs supplied topology, not its origin. Intervention semantics are additional assumptions. Astra reported exhaustive checks of 360 cases over 75 graphs; these runs were not independently reproduced by Sol.
+Six-neighbor graphs on Z (steps ±1,±2,±3), Z² (steps ±(1,0),±(0,1),±(1,1)), Z³ (unit coordinate steps), and the degree-six infinite tree have respectively volume-growth dimensions 1,2,3 and infinite. Thus the same triad, local degree and unique solution do not select dimension. These are graph growth dimensions, not a derivation of physical spacetime.
+Sol's additional counterexample: a_i=0, b_i=OR_{j~i} a_j admits a unique solution under any consistent subset of constant-setting equation replacements, on arbitrary topology. It uses primitive constants and feed-forward dependence; it does not settle the stronger requirement of genuinely mutual determination without primitive constants.
+Astra's strongly connected component quotient yields an acyclic graph and reachability partial order. A globally strongly connected graph yields a trivial quotient; this is failure of that particular order-recovery method, not proof of timelessness. A unique state does not identify causal direction. Distinguish local access limits, representational incompleteness, computational irreducibility and prediction limits.
+
+### New candidate organizing principle: asymmetric relational accessibility
+The whole may remain consistent while internal patterns have unequal or direction-dependent access to its relational information. Investigate whether asymmetry can arise from self-determination rather than being assumed. Candidate interpretations: space as organization of accessibility; causality as directed dependence; temporal arrow as asymmetric accessibility of records; memory as persistent accessible traces; observer as a limited internal pattern. These are hypotheses, not identities or established results. Distinguish graph reachability, intervention response, information recoverability, and physical causal access. In particular, mutual reachability does not imply symmetric information access, and asymmetric access alone does not establish a thermodynamic arrow.
+The motivating physical comparison is quantum coherence versus effective classical irreversibility. Bose–Einstein condensates are not timeless; graph strong connectivity is not quantum coherence. Decoherence can redistribute information into system–environment correlations under globally unitary evolution. Investigate whether local record accessibility and its asymmetry can be recovered in a relational model, with explicit subsystem definitions, boundary conditions and quantitative comparison to quantum and thermodynamic behavior. No bridge to quantum mechanics has yet been derived.
+
+### Next tests
+Seek internally defined access without external observers, time, geometry or interventions as primitive physical operations. Test whether mutual determination plus robust unique solvability constrains topology; distinguish permitted interventions from arbitrary equation replacement. Examine divergence/reconvergence of dependency paths and possible volume-growth restrictions. Seek counterexamples to access asymmetry implying time, and time asymmetry without the proposed access asymmetry. Preserve negative results; do not tune assumptions to obtain three dimensions. Physical existence versus abstract consistency and the origin of compatibility rules remain unresolved.
