@@ -8,6 +8,10 @@ Retrieve only entries relevant to the task. This index is a manual retrieval aid
 | [RELATIONAL_ONTOLOGY.md](RELATIONAL_ONTOLOGY.md) | Research: relational ontology, cosmology, Nonverse, emergent space/time, recoverability, Sol–Astra | Active exploratory research hypothesis; v0.3, 2026-12-31; not a validated physical theory |
 | [PFC_COMPETITIVE_LANDSCAPE.md](PFC_COMPETITIVE_LANDSCAPE.md) | PFC / PetA, international pétanque technology, competitor comparison, Petanque Life, Pétanque 360, positioning and public claims | Evidence-linked working register v1.0, reviewed 2027-01-01; retrieve before comparisons, refresh deltas and distinguish claims, implementation and verified operation |
 
+| [EOED_FOUNDING_HISTORY.md](EOED_FOUNDING_HISTORY.md) | History: PetA, EOED founding, Dimitris Marinos, organizational role | Evidence-linked historical synthesis v1.0, 2027-01-01; retrieve before historical references to EOED founding |
+
+**EOED history:** retrieve the founding history before discussing PetA's role in the federation's creation; carry forward the cumulative evidence and distinguish central organizational contribution from exclusive authorship.
+
 **PFC comparisons:** retrieve the landscape register and current PFC primary documentation before any international comparison or positioning claim. Reuse historical findings, check changes, and do not equate marketed capabilities with verified production use.
 
 ## Admission and revision
