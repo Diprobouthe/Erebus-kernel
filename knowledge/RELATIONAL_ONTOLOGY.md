@@ -1,6 +1,6 @@
 # Relational ontology — a computational research hypothesis
 
-**Version:** 0.4 · **Date:** 2027-01-01 · **Status:** Exploratory synthesis, not an accepted protocol, established physical theory, or assertion of consciousness.
+**Version:** 0.5 · **Date:** 2027-01-01 · **Status:** Exploratory synthesis, not an accepted protocol, established physical theory, or assertion of consciousness.
 
 ## 1. Provenance and scope
 This is a public-safe conceptual abstraction of recurring discussions on relational ontology, computational emergence, causal ledgers and memory. It distinguishes the starting hypothesis from an independent analytical assessment and proposed extensions. Original dialogue and personal evidence remain protected. The present synthesis is a reconstruction, not a verbatim recovery or a claim of novelty or empirical validation.
@@ -181,3 +181,49 @@ The analogy was introduced to distinguish the underlying generative rule (howeve
 Do not infer from the analogy an external loom, a separate substrate, a pre-existing algorithm, temporal priority, or ontological separation of rule and result. An intrinsic rule, an external rule, or a rule inseparable from the relational structure are possibilities left open by the analogy itself; their merits must be assessed independently. The possibility that rule and result are two descriptions of the same reality is not a refutation of the original analogy.
 
 This clarification supersedes any stronger interpretation of the analogy in earlier sections or subsequent exchanges. Preserve the distinction between observed patterns, their mathematical descriptions, and their hypothesized generative basis. Do not treat illustrative metaphors as physical premises or derivations.
+
+## 11. Recursive composition of the NOR triad — 2027-01-01
+
+**Provenance and scope.** Dimitris asked whether the minimal triad of §8 can itself act as a unit. Sol formulated the tests of recursion, geometry and intrinsic grouping. Astra supplied the construction, proofs and finite checks below. Section 10 continues to apply. The model describes simultaneous Boolean constraints. No physical time, dynamical convergence or cosmological generation follows from fixed-point uniqueness.
+
+### 11.1 Minimality and unequal roles
+
+Write $i\to j$ when $i$ reads $j$. Every vertex obeys $x_i=\neg\bigvee_{i\to j}x_j$. Require a finite, loopless, strongly connected directed graph with at least two vertices and no external inputs. The active set is a graph kernel: it contains no internal arc and every inactive vertex points to an active vertex. Both directions follow directly from NOR.
+
+Two vertices require mutual negation, with two solutions. At three vertices the triad $T$ has arcs $a\to b,a\to c,b\to c,c\to a$. Substitution gives $b=a$, hence $a=0$ and $(a,b,c)=(0,0,1)$. Its three distinct (outdegree, indegree) pairs make all six relabellings different. The enumeration below exhausts the six successful labelled cases. Thus the minimum is three and its architecture is unique up to isomorphism under these assumptions.
+
+A common operation permits unequal roles. The graph already distinguishes $c$ as the only vertex read by both others. No vertex label selects the active site. Requiring all sites to be interchangeable would change the problem. A unique solution is invariant under every graph automorphism, so a vertex-transitive graph would force a constant solution, impossible here since every vertex has an input.
+
+### 11.2 Conditional closure under composition
+
+**Additional assumption.** In the lexicographic substitution $T[H_a,H_b,H_c]$, retain internal arcs and replace every outer arc $i\to j$ by all arcs from vertices of $H_i$ to vertices of $H_j$. This specifies how units interact. An isolated fixed vector alone supplies no interface.
+
+**Proof.** Suppose each nonempty block has a unique nonzero fixed configuration and no other solution. Let $Y_i=\bigvee_{u\in H_i}x_u$. Every vertex of $H_i$ reads the same external blocks. If any of those blocks is active, all of $H_i$ is forced to zero. Otherwise its isolated equations apply and its unique configuration is active. Consequently
+
+$$Y_i=\neg\bigvee_{i\to j}Y_j.$$
+
+Conversely each outer solution lifts uniquely by assigning the isolated solution to each active block and zeros to every inactive block. This proves exact correspondence at fixed points. It does not assert closure of transient dynamics.
+
+For $G_1=T$ and $G_{n+1}=T[G_n,G_n,G_n]$, induction gives one solution at every finite depth, with exactly one active vertex along the repeated $c$ branch among $3^n$ sites. The active fraction is $3^{-n}$. At depth two the configuration is 000 000 001. The blocks retain their wiring even when suppressed. The proof also allows unequal finite depths. The infinite limit needs a separate model. The number of inputs per vertex grows with depth, leaving bounded-degree locality unresolved.
+
+### 11.3 Recoverable grouping and geometry
+
+A directed module is a set whose members have identical incoming and outgoing relations to each outside vertex. In $T$ each pair is distinguished by the third vertex. In a substitution, any module meeting exactly two outer blocks is therefore impossible. If it meets all three but omits a vertex, that vertex distinguishes the members in the other two blocks. Thus the maximal proper modules are exactly the three blocks. Applying this argument within each block recovers the entire hierarchy without labels or construction history.
+
+For equal depths let $M(x,y)$ be the smallest module containing both vertices, allowing singletons and the whole graph. The nested hierarchy gives an ultrametric $d(x,y)=\log_3|M(x,y)|$. Of the three pairwise containing modules for any triple, the two largest coincide, proving the strong triangle inequality. The hierarchy determines the ordering of separations. Assigning numerical heights is an extra convention. Ignoring arc direction gives a complete graph with unit distance between distinct vertices. The hierarchy alone selects neither a physical length scale nor three spatial dimensions. For an infinite regular ternary boundary with an assumed distance ratio $0<r<1$ per level, $3^n$ cylinders of diameter $r^n$ give box dimension $\log 3/\log(1/r)$. The ratio is free.
+
+### 11.4 Reproducible finite checks and counterexample
+
+**Astra enumeration, rechecked before recording.** Enumerate subsets of the ordered off-diagonal pairs, retain graphs with directed reachability between all vertices, and test every binary vector against every NOR equation.
+
+| Vertices | Labelled graphs | Strongly connected | Strongly connected with one solution |
+|---:|---:|---:|---:|
+| 2 | 4 | 1 | 0 |
+| 3 | 64 | 18 | 6 |
+| 4 | 4096 | 1606 | 644 |
+
+On vertices 1 through 9 compare $G_2$ in block order with the directed cycle $1\to2\to\cdots\to9\to1$ plus $i\to9$ for every $1\le i\le8$ (duplicate arcs counted once). For each graph test all 512 states and all subsets of sizes 2 through 8 for the directed module condition. Both graphs are strongly connected with the sole active vertex 9. The first has exactly the three proper nontrivial modules {1,2,3}, {4,5,6}, {7,8,9}. The second has none.
+
+**Conclusion.** The hierarchy is recoverable given the substitution architecture. Even the same unique solution, common rule, size and strong connectivity do not force that architecture. Open tests include whether exact block response under varying external inputs forces the full substitution, whether sparse alternatives preserve it, and what could select a grouping without specifying the wiring in advance.
+
+**Literature.** [Lakshmi and Vidhyapriya, Kernels in composition of digraphs (2019), Theorem 1](https://www.jetir.org/papers/JETIR1901341.pdf) treats kernel existence under substitution. The specific uniqueness argument and checks above are supplied here. [Modular decomposition](https://mathworld.wolfram.com/ModularDecomposition.html) gives background on modules and their hierarchy. Neither reference establishes a physical origin for this construction.
