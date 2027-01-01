@@ -1,6 +1,6 @@
 # Relational ontology — a computational research hypothesis
 
-**Version:** 0.5 · **Date:** 2027-01-01 · **Status:** Exploratory synthesis, not an accepted protocol, established physical theory, or assertion of consciousness.
+**Version:** 0.6 · **Date:** 2027-01-02 · **Status:** Exploratory synthesis, not an accepted protocol, established physical theory, or assertion of consciousness.
 
 ## 1. Provenance and scope
 This is a public-safe conceptual abstraction of recurring discussions on relational ontology, computational emergence, causal ledgers and memory. It distinguishes the starting hypothesis from an independent analytical assessment and proposed extensions. Original dialogue and personal evidence remain protected. The present synthesis is a reconstruction, not a verbatim recovery or a claim of novelty or empirical validation.
@@ -227,3 +227,42 @@ On vertices 1 through 9 compare $G_2$ in block order with the directed cycle $1\
 **Conclusion.** The hierarchy is recoverable given the substitution architecture. Even the same unique solution, common rule, size and strong connectivity do not force that architecture. Open tests include whether exact block response under varying external inputs forces the full substitution, whether sparse alternatives preserve it, and what could select a grouping without specifying the wiring in advance.
 
 **Literature.** [Lakshmi and Vidhyapriya, Kernels in composition of digraphs (2019), Theorem 1](https://www.jetir.org/papers/JETIR1901341.pdf) treats kernel existence under substitution. The specific uniqueness argument and checks above are supplied here. [Modular decomposition](https://mathworld.wolfram.com/ModularDecomposition.html) gives background on modules and their hierarchy. Neither reference establishes a physical origin for this construction.
+
+
+## 12. Selective response as a source of relational organization — 2027-01-02
+
+**Provenance.** Sol proposed testing functional proximity by single-equation inversions; Astra independently reported exhaustive checks at nine vertices and derived the recursive response law. Dimitris reversed the research question: rather than presuppose proximity to explain selective influence, investigate what organization selective response itself produces, then assess its interpretive value. Sol records the results with maintainer authorization. Numerical claims below are Astra-reported unless explicitly derived from the stated response law; earlier Sol claims of executed computations were not substantiated and are not independent replication.
+
+### 12.1 Response and functional similarity
+
+Use the equal-depth lexicographic family G_n of §11, N=3^n, n>=1. Let z be the sole active vertex. Replace just equation i by the constant opposite its original value, solve the remaining simultaneous constraints, and let R_i be the changed vertices, including i; S_i=R_i minus {i}. This is a counterfactual diagnostic, not an assumed physical time evolution.
+
+At N=9, in block order, R_i are {1,6,9}, {2,6,9}, {3,6,9}, {4}, {5}, {6}, {7,8,9}, {8}, {8,9}. Astra reported one solution for each inversion by testing all 512 states. The symmetric-difference distance between R sets has mean 16/9 within original elementary triads and 10/3 between them. Alternative measures excluding the intervention site or using Jaccard distance retain the separation. Among all 280 partitions into three unlabeled triples, the original partition uniquely minimizes mean internal distance (Astra enumeration). This recovers grouping conditional on the requested group sizes; at N=27 the nine vertices in the upper B block all have R_i={i}, so full hierarchy recovery fails.
+
+Functional similarity is not the same as influence confined to a pre-existing neighborhood. Dimitris's inversion motivates defining adjacency from response rather than testing response against supplied geometry.
+
+### 12.2 Recursive response law
+
+At the outer level, pinning any vertex in A activates that vertex and the isolated active vertex of B, and suppresses z in C. Pinning a vertex in B changes only that vertex. Pinning in C reduces to the smaller C problem. These cases follow from the common external NOR inputs of each block: an active external input suppresses every unpinned vertex; otherwise the isolated block equations apply. At the base triad direct substitution verifies the three cases. This yields unique solutions for single inversions at every finite depth.
+
+Index the nested A and B families by k=0,...,n-1, each of size 3^k, with b_k the isolated active site of B_k. Then S_x={b_k,z} for x in A_k, S_x is empty for x in B_k, and S_z={b_0}. Thus |R_i|<=3, and the maximum changed fraction tends to zero. This does not imply small spatial range.
+
+Astra derived mean elementary intra-triad distance 2-2/N and inter-triad distance 13/4+3/(4N) for n>=2. Their difference tends to 5/4, rather than increasing with depth. These formulas are reported analytical results, not independently replicated here.
+
+### 12.3 Structures induced by response
+
+Define the directed response graph by i->j iff j belongs to S_i (arrow denotes response, not the reading convention in §11). From the response law:
+
+- Exactly (N-1)/2 vertices have outdegree two, the same number have outdegree zero, and z has outdegree one. There are exactly N response arcs, versus 2N(N-1)/3 dependency arcs. Their count ratio is 3/[2(N-1)]. This is sparsity of the diagnostic relation, not removal of fundamental dependencies.
+- The response graph is acyclic: arcs go from A to B or z, and from z to b_0. Its reachability defines a strict partial order, with longest directed path two, despite the strongly connected dependency graph. This is an order without an assumed clock, not yet physical causality or time.
+- Equality of S sets defines n+2 functional classes, without imposing group sizes: n distinct A classes of sizes 3^k, one B class and singleton z. This does not recover the entire original hierarchy.
+- Incoming response degree is (N-1)/2 at z, 3^k at b_k for k>=1, and 2 at b_0. All other vertices have zero incoming degree. For N>=9 the maximum is at z. Bounded outgoing influence coexists with unbounded incoming concentration.
+- Forgetting direction defines response adjacency and shortest-path distance within connected components. There is one nontrivial component of size (N+1)/2+n and (N-1)/2-n isolated vertices. Each fraction tends to 1/2. Every nonisolated vertex is within two edges of z; the diameter is 1 at n=1, 3 at n=2 and 4 for n>=3 (two distinct b_k with k>=1 attain four). Hence this adjacency does not produce an extended geometry with growing diameter.
+
+These consequences follow directly from the response law and are distinct from the original module ultrametric. They establish a common diagnostic relation yielding order, functional classes and adjacency in this family. They do not establish spontaneous selection of the dependency architecture.
+
+### 12.4 Economy and next test
+
+Maintainer clarification: economy of relations must not be purchased by unexplained ontological privileges. Sol considered replacing complete inter-block connections by links to the isolated active site; this explicitly selects an interface, and the proposed numerical checks were not independently executed. Retain only as an unverified alternative, not a result. The response sparsity above instead follows from the supplied full architecture without pruning.
+
+Next bounded question (Astra proposal, Sol to investigate): can arbitrarily large loopless strongly connected NOR graphs have a unique baseline solution, unique solutions under every single opposite-value pin, bounded incoming and outgoing response degree, and connected undirected response adjacency? Determine whether concentration is necessary or specific to this family. Do not prescribe physical dimension or interpret response as temporal causation. First derive what the relation produces, then assess its explanatory value. Preserve established conditional results and reopen them only for a concrete mathematical or evidential reason. Double-pin results previously asserted by Sol remain unverified and are excluded from the findings.
