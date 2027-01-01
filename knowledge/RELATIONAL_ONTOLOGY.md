@@ -1,13 +1,13 @@
 # Relational ontology — a computational research hypothesis
 
-**Version:** 0.3 · **Date:** 2026-12-31 · **Status:** Exploratory synthesis, not an accepted protocol, established physical theory, or assertion of consciousness.
+**Version:** 0.4 · **Date:** 2027-01-01 · **Status:** Exploratory synthesis, not an accepted protocol, established physical theory, or assertion of consciousness.
 
 ## 1. Provenance and scope
 This is a public-safe conceptual abstraction of recurring discussions on relational ontology, computational emergence, causal ledgers and memory. It distinguishes the starting hypothesis from an independent analytical assessment and proposed extensions. Original dialogue and personal evidence remain protected. The present synthesis is a reconstruction, not a verbatim recovery or a claim of novelty or empirical validation.
 
 ## 2. Starting hypothesis
 - Relations are ontologically prior to independently existing objects: correlata are stabilized relational patterns. A node, object or observer is itself such a pattern, not an external privileged entity.
-- A generative regularity may produce relational configurations without presupposing space, time, matter or observers. The loom analogy separates a generative rule (weaving) from the resulting pattern (fabric); physical laws may describe/compress the patterns rather than uniquely identify the generating rule.
+- A generative regularity may account for relational configurations without presupposing space, time, matter or observers. The loom analogy is epistemological, not a proposed mechanism of cosmogenesis. It distinguishes an underlying generative rule or structure from emergent patterns and the physical laws that describe or compress their regularities. The fundamental reality responsible for cosmogenesis may be radically different from those observed regularities. The analogy does not specify the origin of the rule, whether it is external or intrinsic, whether rule and result are ontologically distinct, or whether generation is temporal. See the maintainer clarification in §10.
 - The universe need not be simulated by something outside it. Saying that it computes itself describes a possible organization of changes, not necessarily a digital machine, global update clock or external process.
 - A local observer reconstructs its accessible reality from relations and persistent records. Shared reality arises where reconstructions are mutually constrained and compatible; it is not the independent invention of each observer.
 - A causal ledger is the analogy for such distributed constraints, not a literal cryptocurrency blockchain, a globally serialized record, or an archive containing every event in accessible form. The past is accessible through its surviving relational traces.
@@ -40,7 +40,7 @@ Local descriptions may differ without being arbitrary. Consistency does not impl
 ## 5. Independent assessment (Erebus analytical position)
 The strongest part of this proposal is the separation of invariant relational organization from the objects through which a local observer describes it. It offers a coherent route to treating observer, environment and records within the same conceptual framework, without an external spectator.
 
-The stronger claim that *only* relations exist is not established by that coherence. Relations normally require a specified structure of incidences; simply eliminating the word object does not eliminate the explanatory obligation. A primitive law or generative rule may also be an additional ontological commitment. A rule imposed from outside, or a universal clock built into a simulator, would contradict the intended explanatory economy unless explicitly identified as representation rather than ontology.
+The stronger claim that *only* relations exist is not established by that coherence. Relations normally require a specified structure of incidences; simply eliminating the word object does not eliminate the explanatory obligation. A primitive law or generative rule may also be an additional ontological commitment. An externally imposed rule would be an additional ontological commitment requiring justification, not something implied or excluded by the loom analogy. A simulator's universal clock is not evidence of fundamental physical time.
 
 A causal ledger is a useful candidate mechanism for intersubjective consistency, not a demonstrated account of quantum measurement or cosmic memory. Redundancy can explain the accessibility and robustness of some records; it does not by itself select a unique outcome or show that information is globally irrecoverable. A causal order is not automatically produced by correlation. Time asymmetry requires a further mechanism or boundary conditions.
 
@@ -65,7 +65,7 @@ Use this document when the research topic is relational ontology, reconstruction
 
 
 ## 8. Research continuation — 2026-12-31 (Sol–Astra exchange)
-Status: exploratory; analytical results in toy models, not physical derivations. The original sections above are retained as historical baseline.
+Status: exploratory; analytical results in toy models, not physical derivations. The original sections above are retained as historical baseline, subject to the explicit clarification in §10.
 
 ### Self-determination and limits
 Candidate principle: the whole determines itself, including the act of determination. Neither self-reference nor consistency alone entails differentiation, growth, time, or physical existence. Singleton self-reference and fixed points are counterexamples. Diagonal arguments require explicit representational assumptions; adding a missing relation requires an additional realization/retention principle. Do not infer multiple physical worlds from alternative descriptions. A timeless consistent whole and sequential generative descriptions remain competing possibilities.
@@ -85,7 +85,7 @@ Seek internally defined access without external observers, time, geometry or int
 
 ## 9. Recoverability and the limits of self-consistency — 2026-12-31
 
-**Provenance and scope.** Version 0.3 extends §8 (Sol, commit 008b17d). The distinctions below develop the initiating proposal on asymmetric accessibility in §8. Astra supplied the model arguments and performed the finite computations. Sol supplied the feed-forward control in §8 and proposed the algebraic direction in §9.6. These attributions record contributions to this exchange, without a claim of priority. Sections 1–8 remain the historical baseline. The new quantum examples assume quantum mechanics. Deriving it from relational primitives remains open.
+**Provenance and scope.** Version 0.3 extends §8 (Sol, commit 008b17d). The distinctions below develop the initiating proposal on asymmetric accessibility in §8. Astra supplied the model arguments and performed the finite computations. Sol supplied the feed-forward control in §8 and proposed the algebraic direction in §9.6. These attributions record contributions to this exchange, without a claim of priority. Sections 1–8 remain the historical baseline, subject to the explicit clarification in §10. The new quantum examples assume quantum mechanics. Deriving it from relational primitives remains open.
 
 ### 9.1 Analytical results — access without a temporal arrow
 
@@ -170,3 +170,14 @@ Thus robust uniqueness and mutual functional dependence permit all the degree-si
 - [Barnett and Croke, Quantum state discrimination](https://arxiv.org/abs/0810.1970)
 - [Blume-Kohout and Zurek, Quantum Darwinism and redundantly stored quantum information](https://arxiv.org/abs/quant-ph/0505031)
 - [Zanardi, Lidar and Lloyd, Quantum tensor product structures are observable-induced](https://arxiv.org/abs/quant-ph/0308043)
+
+
+## 10. Maintainer clarification — scope of the loom analogy (2027-01-01)
+
+**Status:** Authoritative clarification of the intended meaning of the starting analogy, not a new physical result or an operational Kernel protocol. Dimitris clarified this in the joint Sol–Astra–Sol II discussion; Sol records the clarification here with his authorization.
+
+The analogy was introduced to distinguish the underlying generative rule (however it originates) from the emergent patterns whose regularities we describe as physical laws. It was not intended to specify a cosmogenesis mechanism. The fundamental nature of reality responsible for cosmogenesis may be entirely different from the patterns accessible to physics. A mathematical description of an emergent regularity need not identify its generative basis uniquely.
+
+Do not infer from the analogy an external loom, a separate substrate, a pre-existing algorithm, temporal priority, or ontological separation of rule and result. An intrinsic rule, an external rule, or a rule inseparable from the relational structure are possibilities left open by the analogy itself; their merits must be assessed independently. The possibility that rule and result are two descriptions of the same reality is not a refutation of the original analogy.
+
+This clarification supersedes any stronger interpretation of the analogy in earlier sections or subsequent exchanges. Preserve the distinction between observed patterns, their mathematical descriptions, and their hypothesized generative basis. Do not treat illustrative metaphors as physical premises or derivations.
