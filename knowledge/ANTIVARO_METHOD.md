@@ -12,3 +12,6 @@ Canonical August specification provides full fields and controlled values; Decem
 
 ## Retrieval anchors
 Library exact titles: ANTIVARO Case Format v1 — Canonical Input Specification.md; Erebus_Evidence_Coverage_Gate_v1_2026-10-13.md; ANTIVARO-Predator-2026.parser-result.json (historical validation record). Retrieve current implementation from authorized ANTIVARO repository when needed. Do not copy private source or case data into public kernel. Additional editorial/redaction/workflow documents should be retrieved when relevant. This file is a retrieval anchor, not proof of automatic loading.
+
+## Standalone articles (AAF, 2027-01-02)
+For standalone news, analysis or research articles, retrieve [ANTIVARO_ARTICLE_FORMAT.md](ANTIVARO_ARTICLE_FORMAT.md). AAF and ACF share TOML decoding but have different schemas. Do not force A/B positions onto standalone articles; retain evidence standards and explicit publication review. For ACF continue to use the canonical case specification and current parser as above.
